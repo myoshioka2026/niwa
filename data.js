@@ -1,12 +1,15 @@
 // ここを書き換えるとサイトの中身が変わります
+// トップの題字
+const SITE={title:'庭',en:'GARDEN',sub:'ここは、わたしの活動の庭',pos:[49,19]};
+// 各ページ：k=名前 en=英語 d=説明 c=色 pos=トップの絵の上の札の位置（左から%、上から%）
 const PAGES={
- rings:{k:'年輪',en:'RINGS',d:'過去の活動履歴',c:'#9a7432',c2:'#f1e5c8'},
- root:{k:'根',en:'ROOT',d:'自己紹介・価値観・原点',c:'#7a5536',c2:'#efe1d2'},
- sprouts:{k:'芽',en:'SPROUTS',d:'現在進行中の活動',c:'#5f8a2e',c2:'#e5efd2'},
- blooms:{k:'花',en:'BLOOMS',d:'成果・実績・作品',c:'#c25a7a',c2:'#f6dde5'},
- branches:{k:'枝',en:'BRANCHES',d:'個別プロジェクト・活動の展開',c:'#7c5aa6',c2:'#e9e0f3'},
- seeds:{k:'種',en:'SEEDS',d:'アイデア・構想・思考',c:'#a8822e',c2:'#f3e8c9'},
- engawa:{k:'縁側',en:'ENGAWA',d:'人とのつながり・共同活動',c:'#c06a26',c2:'#f6e2cf'}};
+ rings:{pos:[15,22],k:'年輪',en:'RINGS',d:'過去の活動履歴',c:'#9a7432',c2:'#f1e5c8'},
+ root:{pos:[9.5,58],k:'根',en:'ROOT',d:'自己紹介・価値観・原点',c:'#7a5536',c2:'#efe1d2'},
+ sprouts:{pos:[33.5,55],k:'芽',en:'SPROUTS',d:'現在進行中の活動',c:'#5f8a2e',c2:'#e5efd2'},
+ blooms:{pos:[68,36],k:'花',en:'BLOOMS',d:'成果・実績・作品',c:'#c25a7a',c2:'#f6dde5'},
+ branches:{pos:[71,67],k:'枝',en:'BRANCHES',d:'個別プロジェクト・活動の展開',c:'#7c5aa6',c2:'#e9e0f3'},
+ seeds:{pos:[35,86],k:'種',en:'SEEDS',d:'アイデア・構想・思考',c:'#a8822e',c2:'#f3e8c9'},
+ engawa:{pos:[91,49],k:'縁側',en:'ENGAWA',d:'人とのつながり・共同活動',c:'#c06a26',c2:'#f6e2cf'}};
 const ORDER=['root','rings','sprouts','branches','blooms','seeds','engawa'];
 const CONTENT={
  root:{name:'吉岡真宏',rows:[['学び','東京大学 経済学部 2年'],['ことば','東京大学Q短歌会に所属。定期的に短歌をつくっている'],['働く','居酒屋 新時代 吉祥寺南口店でバイト'],['つくる','パソコンでアプリを作っている'],['原点','金沢大学附属高校']]},

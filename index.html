@@ -10,7 +10,7 @@
 </head>
 <body>
 <div class="stage" id="stage">
- <img src="assets/garden.jpg" alt="墨絵の日本庭園。松、灯籠、太鼓橋のかかる池、桜、藤棚、白砂の飛び石、縁側。庭の各所に札が置かれている" width="1672" height="941">
+ <img src="assets/garden.jpg" alt="墨絵の日本庭園。松、灯籠、太鼓橋のかかる池、桜、藤棚、白砂、縁側" width="1672" height="941">
 </div>
 <nav class="menu" id="menu" aria-label="庭の各所"></nav>
 <div class="intro"><b>吉岡真宏の庭</b>庭の札に触れると、それぞれの場所へ歩いていけます。</div>
@@ -18,11 +18,11 @@
 <script src="data.js"></script>
 <script>
 {
-// 絵の中の札の位置（絵の幅・高さに対する割合）
-const SPOTS={rings:[15.3,22.9],root:[9.0,60.0],sprouts:[33.6,55.8],blooms:[68.2,36.7],branches:[71.2,68.0],seeds:[35.3,87.1],engawa:[91.2,49.9]};
-const glow={rings:'rgb(230 180 80/.7)',root:'rgb(200 150 90/.7)',sprouts:'rgb(150 210 80/.7)',blooms:'rgb(250 160 190/.75)',branches:'rgb(190 150 240/.75)',seeds:'rgb(235 200 100/.7)',engawa:'rgb(250 170 80/.75)'};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=document.getElementById('stage');
-st.insertAdjacentHTML('beforeend',ORDER.map(p=>`<a class="spot" href="${p}.html" style="left:${SPOTS[p][0]}%;top:${SPOTS[p][1]}%;--glow:${glow[p]}"><span>${PAGES[p].k} ${PAGES[p].en}：${PAGES[p].d}</span></a>`).join(''));
+const enso=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M78 18 C60 4 26 8 13 32 C1 56 15 88 46 92 C72 95 93 76 90 50 C89 38 84 29 79 24" fill="none" stroke="#2a2925" stroke-width="3.2" stroke-linecap="round" opacity=".55"/></svg>`;
+st.insertAdjacentHTML('beforeend',`<div class="ttl" style="left:${SITE.pos[0]}%;top:${SITE.pos[1]}%">${enso}<h1>${esc(SITE.title)}</h1><p class="en">${esc(SITE.en)}</p><p class="sub">${esc(SITE.sub)}</p></div>`+
+ ORDER.map(p=>{const P=PAGES[p];return `<a class="tag" href="${p}.html" style="left:${P.pos[0]}%;top:${P.pos[1]}%;--c:${P.c}"><b>${esc(P.k)}</b><i>${esc(P.en)}</i><small>${esc(P.d)}</small><em>›</em></a>`}).join(''));
 document.getElementById('menu').innerHTML=ORDER.map(p=>`<a href="${p}.html" style="--c:${PAGES[p].c}"><b>${PAGES[p].k}</b><small>${PAGES[p].d}</small></a>`).join('');
 }
 </script>
