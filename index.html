@@ -7,368 +7,246 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  静かで少し遊びのある個人の庭。誇示しない
-   IDEA   縁側から見下ろす雑木林の手描き地図。植物が活動、地図が目次
-   PICTURE データから自動で描く庭の全景。段階で植物の姿が変わり、地下茎で派生がつながる
-   COLOUR 生成りの地、墨、深緑と苔は生きた植物だけ、朱は花と落款と選択だけ。夜は墨の庭
-   TYPE   Shippori Mincho（見出し・区画名は縦書き）+ Zen Kaku Gothic New
-   LAYOUT 横長の全景を画面幅いっぱい、下に時の物差し。720px未満は区画を縦に積んだ絵巻 */
+/* VOICE  静かで端正。誇示しない、余白の多い個人の庭
+   IDEA   縁側から眺める坪庭。竹垣、苔、白砂、飛び石、紅葉
+   PICTURE 縁側の目線で描いた庭の一枚絵。手前に紅葉の枝、右に縁側と軒、紅葉が一枚ずつ落ちる
+   COLOUR 生成りの地、墨、苔の緑、竹垣の淡い金、朱は紅葉と落款だけ。夜は灯籠の灯る庭
+   TYPE   Shippori Mincho（見出し・縦書きの題字）+ Zen Kaku Gothic New
+   LAYOUT 絵を全幅で、題字は空の余白に縦書き。下は一段ずつ静かな帯。720px未満は縦長の構図 */
 :root{color-scheme:light dark;
---bg:light-dark(#f3eee2,#14181a);--paper2:light-dark(#ebe4d3,#1b2023);--ink:light-dark(#22261f,#e6e2d6);--mute:light-dark(#6b6a5c,#9c9a8c);
---deep:light-dark(#2f4a35,#6f9a76);--moss:light-dark(#7a8b4e,#8fa463);--leaf:light-dark(#a9b77a,#4f6644);--soil:light-dark(#8a6a48,#a88a66);--kare:light-dark(#c2ae7e,#7d6f52);
---shu:light-dark(#c8442d,#e0654c);--far:light-dark(#dfe0c8,#1f282a);--water:light-dark(#c9d6cc,#22343a);--line:light-dark(#d6ccb5,#2c3335);
---sky1:light-dark(#f4f3ec,#0f1418);--sky2:light-dark(#e9ece2,#1a2226);--fence:light-dark(#d9c48e,#5b5034);--fence2:light-dark(#bfa468,#463d27);
---moss1:light-dark(#4f7232,#1f3020);--moss2:light-dark(#7c9a45,#2c4229);--moss3:light-dark(#3f6128,#17261a);--gravel:light-dark(#ece8dc,#5a5c58);--gravel2:light-dark(#d7d1c0,#4a4c48);
---stone:light-dark(#a7a59c,#55575a);--step:light-dark(#8f8c84,#48494a);--lamp:light-dark(#f2e7c4,#f2d27a);--wood:light-dark(#6b5038,#3a2b1f);--wood2:light-dark(#4a3626,#2a1f16);--roof:light-dark(#3b3530,#0b0d0e);
---trunk:light-dark(#3a2a22,#120d0b);--momiji:light-dark(#a8322a,#8e2a22);--momiji2:light-dark(#c8442d,#b0412c)}
+--bg:light-dark(#f4f0e6,#121618);--paper2:light-dark(#ebe5d6,#1a1f21);--ink:light-dark(#22261f,#e6e2d6);--mute:light-dark(#6b6a5c,#9c9a8c);--line:light-dark(#d9cfb9,#2c3335);
+--deep:light-dark(#2f4a35,#86b08c);--shu:light-dark(#c8442d,#e0654c);
+--sky1:light-dark(#f6f4ee,#0e1317);--sky2:light-dark(#e8ebe2,#19222a);
+--far1:light-dark(#c9d3b6,#1c2a25);--far2:light-dark(#b3c29c,#22332b);
+--roofb:light-dark(#4b5057,#0c0f12);--wall:light-dark(#7a3f30,#3a201a);
+--fence:light-dark(#dcc794,#5d5236);--fence2:light-dark(#c2a86c,#4a4029);--tie:light-dark(#2d2a24,#0c0b09);
+--moss1:light-dark(#4d7030,#1d2e1d);--moss2:light-dark(#7e9c47,#2b4127);--moss3:light-dark(#3a5c26,#152317);--moss4:light-dark(#9db35e,#3b5532);
+--gravel:light-dark(#eeeae0,#4f524f);--rake:light-dark(#d9d3c3,#424542);
+--stone:light-dark(#9d9a91,#4f5153);--stone2:light-dark(#c2bfb6,#6a6c6d);--stone3:light-dark(#6f6c65,#323436);
+--lamp:light-dark(#f4e9c8,#ffd77a);--glow:light-dark(#fff6da,#ffcf66);
+--wood:light-dark(#6e5239,#3b2c20);--wood2:light-dark(#4a3626,#251b13);--roof:light-dark(#353029,#08090a);
+--trunk:light-dark(#3a2a22,#140e0b);--m1:light-dark(#6a1d1b,#4d1513);--m2:light-dark(#8e2a24,#6e211c);--m3:light-dark(#ac3a2c,#8b2c22);--m4:light-dark(#cf5a3c,#a83f2b);
+--g1:light-dark(#2c4a28,#14241a);--g2:light-dark(#3d6532,#1d3322);--g3:light-dark(#5f8c41,#2c4a2c);--g4:light-dark(#8fb35a,#3f6338)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
-h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
 a{color:inherit}
-.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
 nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px)}
-nav.top .logo{font:700 26px/1 "Shippori Mincho",serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo{font:700 26px/1 "Shippori Mincho",serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo small{font:500 14px "Shippori Mincho",serif;color:var(--mute)}
 .seal{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--shu);color:#f7efe6;font:700 11px/1 "Shippori Mincho",serif;border-radius:3px}
-nav.top .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-nav.top .tabs a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;border-radius:6px;white-space:nowrap}
-nav.top .tabs a small{display:block;font-size:10px;letter-spacing:.06em;color:var(--mute);line-height:1}
-nav.top .tabs a:hover{background:var(--paper2)}
-.hero{position:relative;padding:0}
-.fig{position:relative;width:100%}
-.fig>svg{display:block;width:100%;height:100%}
-.title{position:absolute;top:clamp(14px,3vw,36px);right:16%;display:flex;gap:14px;align-items:flex-start;pointer-events:none}
-.title h1{writing-mode:vertical-rl;text-shadow:0 0 12px var(--sky1);font-size:clamp(44px,6vw,76px);line-height:1;margin:0;letter-spacing:.1em}
-.title p{writing-mode:vertical-rl;margin:6px 0 0;font:500 15px/1.6 "Shippori Mincho",serif;color:var(--mute)}
-.title .seal{width:28px;height:28px;font-size:13px;margin-top:6px}
-svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-svg .lbl{stroke:var(--sky1)}
-.yrl{font:700 15px "Shippori Mincho",serif;fill:#f6f2e8;stroke:var(--step);stroke-width:3px}
-.yrl.off{opacity:.35}
-.lbl{font:500 13px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
-.area{font:700 17px "Shippori Mincho",serif;fill:var(--deep);cursor:pointer}
-.area.off{fill:var(--mute)}
-.pl{cursor:pointer;outline:none;transition:opacity .4s}
-.pl.dim{opacity:.18}
-.pl:focus-visible .hit{stroke:var(--shu);stroke-width:2;stroke-dasharray:4 3}
-.pl.sel .lbl{fill:var(--shu)}
-.sw{transform-box:view-box;transform-origin:0 0;animation:sway 6s ease-in-out infinite}
-.pl:hover .sw{animation-duration:2.4s}
-@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
-.rz{fill:none;stroke:var(--soil);stroke-width:1.3;stroke-dasharray:2 5;opacity:.5;transition:stroke .3s,opacity .3s}
-.rz.on{stroke:var(--shu);opacity:1;stroke-width:2;stroke-dasharray:none}
-.ctrl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:14px max(5vw,16px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper2)}
-.time{display:flex;align-items:center;gap:14px;flex:1 1 320px}
-.time b{font:700 28px/1 "Shippori Mincho",serif;font-variant-numeric:tabular-nums;min-width:3.2em}
-.time label{font-size:14px;color:var(--mute);white-space:nowrap}
-input[type=range]{flex:1;accent-color:var(--shu);height:44px;min-width:120px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 14px/1 "Zen Kaku Gothic New",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--deep);color:var(--bg);border-color:var(--deep)}
-.chip:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-.legend{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:20px}
-.legend div{text-align:center;font-size:13px;color:var(--mute)}
-.legend svg{display:block;width:100%;height:90px}
-.legend b{display:block;font:700 15px "Shippori Mincho",serif;color:var(--ink)}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 6px;letter-spacing:.02em}
-h2 small{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--mute);letter-spacing:.08em;margin-left:12px}
-.lead{color:var(--mute);margin:0 0 28px;max-width:44em}
-.root{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
-.root .who{font:700 clamp(30px,4vw,44px)/1.2 "Shippori Mincho",serif;margin:0}
-.root ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.root li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px}
-.root li span{color:var(--mute);font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--paper2);border-radius:10px;padding:16px 18px 18px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;text-align:left;border:1px solid transparent;color:inherit;font:inherit;cursor:pointer}
-.card:hover{border-color:var(--line)}
-.card svg{grid-row:span 3;width:72px;height:96px}
-.card h3{margin:0;font-size:19px;line-height:1.35}
-.card .st{font-size:13px;color:var(--deep)}
-.card p{margin:0;font-size:14.5px;line-height:1.65}
-.rings{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.rings svg{width:100%;height:auto;position:sticky;top:80px}
-.yr{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.yr h3{margin:0;font-size:24px;font-variant-numeric:tabular-nums}
-.yr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.yr li button{all:unset;cursor:pointer;display:block}
-.yr li button:focus-visible{outline:2px solid var(--shu)}
-.yr li b{font-weight:500}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:8px;background:var(--bg);border:1px solid var(--line);color:var(--deep);vertical-align:2px}
-.tag.f{color:var(--mute)}.tag.b{color:var(--shu);border-color:var(--shu)}
-.yr .from{display:block;font-size:13px;color:var(--mute)}
-.seeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.pack{border:1px dashed var(--soil);border-radius:4px 4px 14px 14px;padding:18px;background:var(--bg);position:relative}
-.pack h3{margin:0 0 6px;font-size:19px}
-.pack p{margin:0;font-size:14.5px;color:var(--mute)}
-.pack::before{content:"種";position:absolute;top:-12px;left:14px;background:var(--bg);padding:0 6px;font:700 14px "Shippori Mincho",serif;color:var(--soil)}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
-.engawa{background:linear-gradient(var(--paper2),var(--paper2)) padding-box;border-top:10px solid var(--soil)}
-.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.tabs a{flex:none;text-decoration:none;padding:8px 11px;text-align:center;font:700 17px/1.2 "Shippori Mincho",serif;border-radius:6px}
+.tabs a small{display:block;font:500 10px "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:var(--mute);margin-top:2px}
+.tabs a:hover{background:var(--paper2)}
+.hero{position:relative}
+#map{position:relative;width:100%}
+#map svg{display:block;width:100%;height:100%}
+.title{position:absolute;top:clamp(14px,3vw,40px);right:17%;display:flex;gap:12px;align-items:flex-start}
+.title h1{writing-mode:vertical-rl;font-size:clamp(48px,6.4vw,84px);line-height:1;margin:0;letter-spacing:.12em;text-shadow:0 0 18px var(--sky1)}
+.title p{writing-mode:vertical-rl;margin:8px 0 0;font:500 15px/1.6 "Shippori Mincho",serif;color:var(--mute)}
+.title .seal{width:28px;height:28px;font-size:12px;margin-top:8px}
+.fall{animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.95}85%{opacity:.9}100%{transform:translate(var(--fx),var(--fy)) rotate(540deg);opacity:0}}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,5vw,72px)}
+.head h2{font-size:clamp(44px,5vw,64px);line-height:1;margin:0}
+.head p{margin:10px 0 0;color:var(--mute);font-size:14px;letter-spacing:.04em}
+.head span{display:block;font:500 12px "Zen Kaku Gothic New",sans-serif;letter-spacing:.14em;color:var(--mute);margin-top:6px}
+.alt{background:var(--paper2)}
+.who{font:700 clamp(30px,4vw,42px)/1.2 "Shippori Mincho",serif;margin:0 0 18px}
+dl.pf{margin:0;display:grid;grid-template-columns:6em minmax(0,1fr);border-top:1px solid var(--line)}
+dl.pf dt,dl.pf dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+dl.pf dt{color:var(--mute);font-size:14px}
+ul.now{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+ul.now li{background:var(--bg);border-radius:8px;padding:16px 18px;border:1px solid var(--line)}
+ul.now b{display:block;font:700 19px/1.4 "Shippori Mincho",serif}
+ul.now span{font-size:13px;color:var(--deep)}
+.yr{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.yr:last-child{border-bottom:1px solid var(--line)}
+.yr h3{margin:0;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
+.yr ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.yr li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--deep);margin-right:12px;vertical-align:2px}
+.yr li.w::before{background:var(--shu)}
+.yr a{color:var(--shu);text-underline-offset:3px}
+.empty{color:var(--mute);margin:0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 32px}
 .ppl div{padding:14px 0;border-bottom:1px solid var(--line)}
 .ppl b{font:700 18px "Shippori Mincho",serif;display:block}
 .ppl span{font-size:13px;color:var(--mute)}
-.ppl button{all:unset;cursor:pointer;color:var(--deep);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;margin-right:10px}
-footer{background:var(--soil);color:#f3eee2;padding:28px max(5vw,16px) 40px;font-size:14px}
+footer{background:var(--wood2);color:#efe7d8;padding:28px max(5vw,16px) 40px;font-size:14px}
 footer b{font:700 20px "Shippori Mincho",serif;margin-right:14px}
-aside{position:fixed;z-index:10;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgb(0 0 0/.12);padding:24px 24px 40px;overflow-y:auto;transform:translateX(105%);transition:transform .35s ease}
-aside.open{transform:none}
-aside .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:var(--paper2);color:var(--ink);border-radius:50%;font-size:20px;cursor:pointer}
-aside svg.big{width:140px;height:170px;display:block;margin:4px 0 4px}
-aside h3{font-size:28px;margin:0 0 4px;line-height:1.25}
-aside .meta{font-size:14px;color:var(--mute);margin:0 0 16px}
-aside dl{margin:16px 0 0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px 12px;font-size:14.5px}
-aside dt{color:var(--mute)}
-aside dd{margin:0}
-aside dd button{all:unset;cursor:pointer;color:var(--deep);text-decoration:underline;text-underline-offset:3px;margin-right:8px}
-aside .story{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
-aside .story ol{margin:6px 0 0;padding-left:1.4em}
-.sample{font-size:13px;color:var(--mute)}
+a:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
 @media(max-width:720px){
- .title{top:12px;right:18%}.title h1{font-size:48px}
- .root,.rings{grid-template-columns:minmax(0,1fr)}
- .rings svg{position:static;max-width:260px;margin:0 auto}
- .legend{grid-template-columns:repeat(4,minmax(0,1fr))}
- nav.top .logo span.nm{display:none}
- aside{top:auto;bottom:0;height:min(78vh,640px);width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
+ .title{right:14%;top:10px}.title h1{font-size:52px}.title p{font-size:13px}
+ .wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+ .head{display:flex;align-items:baseline;gap:14px}.head p{margin:0}
+ .logo small{display:none}
+ .tabs a{padding:8px 7px;font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){.sw{animation:none}aside{transition:none}}
+@media(prefers-reduced-motion:reduce){.fall{animation:none;opacity:0}}
 </style>
 </head>
 <body>
 <nav class="top">
- <a class="logo" href="#garden"><span class="seal">真</span>庭<span class="nm" style="font-size:14px;color:var(--mute);font-weight:500">吉岡真宏</span></a>
- <div class="tabs">
-  <a href="#garden">庭<small>GARDEN</small></a><a href="#roots">根<small>ROOTS</small></a><a href="#sprouts">芽<small>NOW</small></a><a href="#rings">輪<small>RINGS</small></a><a href="#seeds">種<small>SEEDS</small></a><a href="#engawa">縁<small>TIES</small></a>
- </div>
+ <a class="logo" href="#garden"><span class="seal">真</span>庭<small>吉岡真宏</small></a>
+ <div class="tabs"><a href="#garden">庭<small>GARDEN</small></a><a href="#roots">根<small>ROOTS</small></a><a href="#now">芽<small>NOW</small></a><a href="#rings">輪<small>RINGS</small></a><a href="#seeds">種<small>SEEDS</small></a><a href="#ties">縁<small>TIES</small></a></div>
 </nav>
 
 <header class="hero" id="garden">
- <div class="fig" id="map"><svg id="g" role="img" aria-label="活動を植物で描いた庭の地図"></svg></div>
- <div class="title"><h1>庭</h1><p>縁側から眺める庭</p><span class="seal">真宏</span></div>
+ <div id="map"><svg id="g" role="img" aria-label="縁側から眺める日本庭園。竹垣、苔、白砂に飛び石、紅葉"></svg></div>
+ <div class="title"><h1>庭</h1><p>吉岡真宏の、育てている途中の庭</p><span class="seal">真宏</span></div>
 </header>
-<div class="ctrl">
- <div class="time"><label for="yr">庭の時間</label><input type="range" id="yr" min="2022" max="2026" step="1" value="2026"><b id="yrv">2026</b></div>
- <p style="margin:0;font-size:14px;color:var(--mute)">奥ほど昔、手前ほどいま。飛び石が一年ずつ。植物に触れると札が開きます。</p>
-</div>
 
-<section class="band" id="roots"><div class="wrap root">
- <div><h2>根<small>ROOTS　原点と、いまの自分</small></h2><p class="who">吉岡真宏</p><p class="lead" style="margin-top:8px">ひとつの活動がひとつの植物。育ち具合は下の七つの姿で表しています。</p></div>
- <ul>
-  <li><span>学び</span>東京大学経済学部2年</li>
-  <li><span>ことば</span>東京大学Q短歌会。定期的に短歌をつくっている</li>
-  <li><span>働く</span>居酒屋 新時代 吉祥寺南口店でバイト</li>
-  <li><span>つくる</span>パソコンでアプリを作っている</li>
-  <li><span>原点</span>金沢大学附属高校。部活、起業、エストニア研修</li>
- </ul>
-</div>
-<div class="wrap"><div class="legend" id="legend"></div></div>
-</section>
+<section class="band" id="roots"><div class="wrap">
+ <div class="head"><h2>根</h2><p>原点と、いまの自分<span>ROOTS</span></p></div>
+ <div>
+  <p class="who">吉岡真宏</p>
+  <dl class="pf">
+   <dt>学び</dt><dd>東京大学 経済学部 2年</dd>
+   <dt>ことば</dt><dd>東京大学Q短歌会</dd>
+   <dt>働く</dt><dd>居酒屋 新時代 吉祥寺南口店</dd>
+   <dt>つくる</dt><dd>パソコンでアプリを作っている</dd>
+   <dt>出身</dt><dd>金沢大学附属高校</dd>
+  </dl>
+ </div>
+</div></section>
 
-<section class="band" id="sprouts" style="background:var(--paper2)"><div class="wrap">
- <h2>芽<small>NOW　いま育てているもの</small></h2>
- <p class="lead">続けていること、つくっている途中のもの。</p>
- <div class="cards" id="now"></div>
+<section class="band alt" id="now"><div class="wrap">
+ <div class="head"><h2>芽</h2><p>いま取り組んでいること<span>NOW</span></p></div>
+ <ul class="now" id="nowl"></ul>
 </div></section>
 
 <section class="band" id="rings"><div class="wrap">
- <h2>輪<small>RINGS　これまでに育ったもの</small></h2>
- <p class="lead">一年がひとつの輪。外側ほど新しい。どの活動から何が生えたかも添えています。</p>
- <div class="rings"><svg id="ringsvg" viewBox="0 0 320 320" aria-hidden="true"></svg><div id="years"></div></div>
+ <div class="head"><h2>輪</h2><p>これまでの歩み<span>RINGS</span></p></div>
+ <div id="years"></div>
 </div></section>
 
-
-<section class="band" id="seeds"><div class="wrap">
- <h2>種<small>SEEDS　まだ植えていないもの</small></h2>
- <p class="lead">まだ始めていないこと、いつか試したいこと。</p>
- <div class="seeds" id="sd"></div>
- <p class="note">この三つの種は試作用の仮の文です。本人の言葉に差し替えます。</p>
+<section class="band alt" id="seeds"><div class="wrap">
+ <div class="head"><h2>種</h2><p>まだ植えていないもの<span>SEEDS</span></p></div>
+ <p class="empty">いつかやってみたいことを、ここに少しずつ蒔いていきます。</p>
 </div></section>
 
-<section class="band engawa" id="engawa"><div class="wrap">
- <h2>縁<small>TIES　庭を支えるつながり</small></h2>
- <p class="lead">縁側に腰かけている人や場所。それぞれが育てるのを手伝ってくれた植物へ。</p>
+<section class="band" id="ties"><div class="wrap">
+ <div class="head"><h2>縁</h2><p>庭を支えるつながり<span>TIES</span></p></div>
  <div class="ppl" id="pp"></div>
 </div></section>
 
-<footer><b>土</b>吉岡真宏の庭　最終手入れ 2026年12月5日<br><span style="opacity:.8">この庭は activities のデータ一式から自動で描かれています。試作版：2024年以前の時期は仮置きです。</span></footer>
-
-<aside id="panel" aria-hidden="true" aria-labelledby="ptitle"><button class="x" id="px" aria-label="閉じる">×</button><div id="pbody"></div></aside>
+<footer><b>庭</b>吉岡真宏　最終手入れ 2026年12月5日</footer>
 
 <script>
 {
-const AREAS=[
- {id:'kotoba',name:'ことばの林'},{id:'tsukuru',name:'つくる畑'},{id:'akinai',name:'商いの小径'},
- {id:'manabi',name:'学びの丘'},{id:'karada',name:'身体の原っぱ'},{id:'tabi',name:'旅の水辺'}];
-const STAGES={seed:'種',sprout:'芽',sapling:'若木',branching:'枝葉',bloom:'花',tree:'大樹',fallen:'落葉'};
-const STAGE_NOTE={seed:'アイデア',sprout:'始めたばかり',sapling:'続けている',branching:'広がっている',bloom:'成果が出た',tree:'根づいた',fallen:'記録として残す'};
-// 活動データ。将来は garden.yaml から読み込む。guess は仮置きした項目
-const A=[
- {id:'kanazawa-hs',t:'金沢大学附属高校',area:'manabi',start:2022,hist:[[2022,'sprout'],[2023,'sapling'],[2024,'branching'],[2025,'fallen']],s:'金沢大学附属高校に入学。部活、起業、研修と、ここからいくつもの芽が出た。',guess:'入学年'},
- {id:'clubs',t:'バスケ部・野球部',area:'karada',parent:'kanazawa-hs',start:2022,hist:[[2022,'sprout'],[2023,'sapling'],[2025,'fallen']],s:'バスケットボール部と野球部に入部。',guess:'時期'},
- {id:'lapis',t:'ラピスチェーン',area:'akinai',parent:'kanazawa-hs',start:2023,hist:[[2023,'sprout'],[2024,'branching'],[2025,'fallen']],s:'個人事業主として起業。高校生の探究活動を社会とマッチングする事業を行った。',guess:'時期'},
- {id:'estonia',t:'エストニア研修',area:'tabi',parent:'kanazawa-hs',start:2023,hist:[[2023,'sapling'],[2024,'fallen']],s:'VIVITA VISTA for youth によるエストニア研修に参加。',guess:'時期'},
- {id:'kakizome',t:'書初め展 特選',area:'kotoba',parent:'kanazawa-hs',start:2024,hist:[[2024,'bloom']],s:'石川県書初め展で特選。',guess:'時期'},
- {id:'todai',t:'東大 経済学部',area:'manabi',parent:'kanazawa-hs',start:2025,hist:[[2025,'sprout'],[2026,'sapling']],s:'東京大学経済学部に推薦で入学。いまは2年生として経済を学んでいる。'},
- {id:'shinjidai',t:'新時代のバイト',area:'akinai',start:2025,hist:[[2025,'sprout'],[2026,'branching']],s:'居酒屋 新時代 吉祥寺南口店でバイトを始め、いまも続けている。',ppl:['shinjidai']},
- {id:'shindo',t:'合同会社心動',area:'akinai',start:2025,hist:[[2025,'sapling']],s:'合同会社心動の活動に参加。日本の伝統工芸品の事業者を支援する取り組み。'},
- {id:'qtanka',t:'Q短歌会',area:'kotoba',start:2026,hist:[[2026,'sapling']],s:'東京大学Q短歌会に入り、定期的に短歌をつくっている。'},
- {id:'anniv',t:'記念日カウンター',area:'tsukuru',start:2026,hist:[[2026,'bloom']],s:'カップル用の記念日カウンター。いま公開している作品。',link:'https://myoshioka2026.github.io/anniversary-counter/'},
- {id:'tanka-tool',t:'短歌推敲ツール',area:'tsukuru',parent:'qtanka',start:2026,hist:[[2026,'sprout']],s:'現代短歌の推敲を手伝うツール。制作中。'},
- {id:'fan',t:'ファン管理システム',area:'tsukuru',parent:'shinjidai',start:2026,hist:[[2026,'sprout']],s:'接客業向けのファン管理システム。制作中。'}];
-const SEEDS=[
- {id:'en',t:'英語版の庭',s:'同じ庭を英語でも歩けるようにする。'},
- {id:'tool-share',t:'推敲ツールを歌会で使う',s:'短歌会の仲間に推敲ツールを試してもらう。'},
- {id:'craft-app',t:'工芸とアプリ',s:'伝統工芸の支援で見たことを、つくる側の道具にできないか。'}];
-const PEOPLE=[
- {n:'新時代 吉祥寺南口店',k:'バイト先',a:['shinjidai','fan']},
- {n:'合同会社心動',k:'伝統工芸品事業者の支援',a:['shindo']},
- {n:'東京大学Q短歌会',k:'短歌の仲間',a:['qtanka','tanka-tool']},
- {n:'VIVITA VISTA for youth',k:'エストニア研修',a:['estonia']},
- {n:'東京大学経済学部',k:'学びの場',a:['todai']},
- {n:'金沢大学附属高校',k:'原点',a:['kanazawa-hs','clubs','lapis']}];
-const byId=Object.fromEntries(A.map(a=>[a.id,a]));
+// ===== 内容（ここを書き換えれば更新できる） =====
+const NOW=[
+ {t:'経済を学ぶ',s:'東京大学 経済学部'},
+ {t:'短歌をつくる',s:'定期的に。東京大学Q短歌会'},
+ {t:'新時代のバイト',s:'続けている'},
+ {t:'現代短歌推敲ツール',s:'制作中'},
+ {t:'接客業ファン管理システム',s:'制作中'}];
+const YEARS=[
+ {y:'2026',items:[{t:'東京大学Q短歌会に入る'},{t:'カップル用記念日カウンターを作成',link:'https://myoshioka2026.github.io/anniversary-counter/',w:1},{t:'現代短歌推敲ツールを作成中'},{t:'接客業ファン管理システムを作成中'}]},
+ {y:'2025',items:[{t:'東京大学経済学部に推薦で入学'},{t:'新時代 吉祥寺南口店でバイトを始める'},{t:'合同会社心動の活動に参加。日本の伝統工芸品事業者を支援する取り組み'}]},
+ {y:'〜2024',items:[{t:'金沢大学附属高校に入学'},{t:'バスケットボール部、野球部に入部'},{t:'個人事業主ラピスチェーンとして起業。高校生の探究活動を社会とマッチングする事業'},{t:'VIVITA VISTA for youth のエストニア研修に参加'},{t:'石川県書初め展 特選',w:1}]}];
+const TIES=[
+ {n:'東京大学Q短歌会',k:'短歌の仲間'},{n:'新時代 吉祥寺南口店',k:'バイト先'},{n:'合同会社心動',k:'伝統工芸品事業者の支援'},
+ {n:'VIVITA VISTA for youth',k:'エストニア研修'},{n:'金沢大学附属高校',k:'原点'}];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)%2147483646+1};
+document.getElementById('nowl').innerHTML=NOW.map(n=>`<li><b>${esc(n.t)}</b><span>${esc(n.s)}</span></li>`).join('');
+document.getElementById('years').innerHTML=YEARS.map(y=>`<div class="yr"><h3>${esc(y.y)}</h3><ul>${y.items.map(i=>`<li${i.w?' class="w"':''}>${esc(i.t)}${i.link?`　<a href="${esc(i.link)}" target="_blank" rel="noopener">見る</a>`:''}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('pp').innerHTML=TIES.map(p=>`<div><b>${esc(p.n)}</b><span>${esc(p.k)}</span></div>`).join('');
+
+// ===== 庭の絵 =====
 const rng=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
-const month=new Date().getMonth();
-const autumn=(month>=9||month<=1);
-const state={year:2026,area:null,sel:null};
-const stageAt=(a,y)=>{let st=null;for(const [yy,s] of a.hist)if(yy<=y)st=s;return st};
-const kids=id=>A.filter(a=>a.parent===id);
-
-// 植物を一本描く（根元が原点、上がマイナス）
-function plant(id,st,k){
- const r=rng(hash(id));let o='',c='';
- const blob=(x,y,rad,col,op)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="var(${col})" opacity="${op}"/>`;
- const canopy=(cx,cy,n,R,rmin,rmax)=>{let s='';for(let i=0;i<n;i++){const an=r()*Math.PI*2,d=r()*R;const col=autumn&&r()<.28?'--kare':(r()<.5?'--deep':'--moss');s+=blob(cx+Math.cos(an)*d*1.2,cy+Math.sin(an)*d*.8,(rmin+r()*(rmax-rmin)),col,.78)}
-  for(let i=0;i<Math.ceil(n/3);i++){s+=blob(cx-R*.5+r()*R*.6,cy-R*.4-r()*R*.3,rmin*.55,'--leaf',.9)}return s};
- const trunk=(h,w,lean)=>`<path d="M${-w} 0 Q${lean*.5} ${-h*.5} ${lean} ${-h} L${lean+1} ${-h} Q${lean*.5+w*.6} ${-h*.5} ${w} 0Z" fill="var(--soil)" stroke="var(--ink)" stroke-width=".8"/>`;
- const sh=(rx)=>`<ellipse cx="0" cy="1" rx="${rx}" ry="${rx*.22}" fill="var(--ink)" opacity=".12"/>`;
- if(st==='seed'){return sh(9*k)+`<path d="M${-9*k} 1 Q0 ${-6*k} ${9*k} 1Z" fill="var(--soil)" opacity=".6"/><ellipse cx="0" cy="${-3*k}" rx="${2.6*k}" ry="${3.6*k}" fill="var(--soil)" transform="rotate(25 0 ${-3*k})"/>`}
- if(st==='sprout'){const h=22*k;c=`<path d="M0 0 Q${2*k} ${-h*.5} 0 ${-h}" stroke="var(--moss)" stroke-width="${1.8*k}" fill="none"/><path d="M0 ${-h} q${-12*k} ${-2*k} ${-14*k} ${-12*k} q${10*k} ${-1*k} ${14*k} ${12*k}Z" fill="var(--moss)" stroke="var(--deep)" stroke-width=".8"/><path d="M0 ${-h} q${12*k} ${-1*k} ${15*k} ${-11*k} q${-11*k} ${-2*k} ${-15*k} ${11*k}Z" fill="var(--leaf)" stroke="var(--deep)" stroke-width=".8"/>`;o=sh(10*k)+`<path d="M${-7*k} 1 Q0 ${-4*k} ${7*k} 1Z" fill="var(--soil)" opacity=".5"/>`}
- else if(st==='sapling'||(st==='bloom'&&r()<.6)){const h=58*k,l=(r()-.5)*6*k;c=trunk(h,2.2*k,l)+canopy(l,-h,6,9*k,7*k,12*k);o=sh(16*k)}
- else if(st==='branching'||st==='bloom'){const h=78*k,l=(r()-.5)*8*k;c=trunk(h,3.2*k,l);for(const sx of[-1,1,.3]){const bx=l+sx*30*k,by=-h*(.75+r()*.2);c+=`<path d="M${l*.5} ${-h*.45} Q${bx*.6} ${by*.7} ${bx} ${by}" stroke="var(--soil)" stroke-width="${1.6*k}" fill="none"/>`+canopy(bx,by,5,8*k,7*k,11*k)}c+=canopy(l,-h,6,10*k,9*k,14*k);o=sh(24*k)}
- else if(st==='tree'){const h=112*k,l=(r()-.5)*10*k;c=trunk(h,6*k,l)+canopy(l,-h,15,26*k,14*k,24*k);o=sh(40*k)}
- else if(st==='fallen'){const h=50*k,l=(r()-.5)*6*k;c=trunk(h,2.6*k,l);for(let i=0;i<5;i++){const an=-Math.PI/2+(r()-.5)*2.2,len=(14+r()*16)*k,y0=-h*(.45+r()*.5);c+=`<path d="M${l*.6} ${y0} l${Math.cos(an)*len} ${Math.sin(an)*len}" stroke="var(--soil)" stroke-width="${1.1*k}" stroke-linecap="round"/>`}
-  o=sh(20*k);for(let i=0;i<7;i++)o+=`<ellipse cx="${((r()-.5)*44*k).toFixed(1)}" cy="${(r()*3*k).toFixed(1)}" rx="${3.4*k}" ry="${1.5*k}" fill="var(--kare)" transform="rotate(${(r()*180).toFixed(0)} 0 0)" opacity=".9"/>`}
- if(st==='bloom'){const fr=rng(hash(id+'f'));const top=c.match(/cy="(-[\d.]+)"/g)||[];for(let i=0;i<6;i++){const m=top[Math.floor(fr()*top.length)];const y=m?parseFloat(m.slice(4)):-40*k;c+=`<circle cx="${((fr()-.5)*28*k).toFixed(1)}" cy="${(y+(fr()-.5)*10*k).toFixed(1)}" r="${2.6*k}" fill="var(--shu)"/><circle cx="${((fr()-.5)*28*k).toFixed(1)}" cy="${(y-4*k).toFixed(1)}" r="${1.4*k}" fill="var(--shu)" opacity=".7"/>`}}
- return o+`<g class="sw" style="animation-delay:-${(r()*6).toFixed(2)}s;animation-duration:${(5+r()*3).toFixed(1)}s">${c}</g>`;
-}
-
+const lerp=(a,b,t)=>a+(b-a)*t;
+const f=n=>n.toFixed(1);
 const svg=document.getElementById('g'),box=document.getElementById('map');
-// 縁側から坪庭を眺める景色。奥ほど昔、手前ほどいま。飛び石が年
+// 葉の塊（下が暗く上が明るい）
+function cluster(r,cx,cy,rx,ry,n,cols,rmin,rmax){let s='';
+ for(let i=0;i<n;i++){const a=r()*Math.PI*2,d=Math.sqrt(r());const x=cx+Math.cos(a)*rx*d,y=cy+Math.sin(a)*ry*d;
+  const up=(cy-y)/ry; const ci=Math.max(0,Math.min(cols.length-1,Math.floor((up*.5+.5)*cols.length+(r()-.5)*1.2)));
+  s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(rmin+r()*(rmax-rmin))}" fill="var(${cols[ci]})"/>`}
+ return s}
+function stone(r,x,y,w,h){let pts=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const j=.82+r()*.3;pts.push([x+Math.cos(a)*w*j,y+Math.sin(a)*h*j])}
+ let d='M'+f((pts[0][0]+pts[1][0])/2)+' '+f((pts[0][1]+pts[1][1])/2);for(let i=1;i<=8;i++){const p=pts[i%8],q=pts[(i+1)%8];d+=` Q${f(p[0])} ${f(p[1])} ${f((p[0]+q[0])/2)} ${f((p[1]+q[1])/2)}`}
+ return `<ellipse cx="${f(x+w*.08)}" cy="${f(y+h*.55)}" rx="${f(w*1.05)}" ry="${f(h*.6)}" fill="var(--stone3)" opacity=".45"/><path d="${d}Z" fill="var(--stone)"/><ellipse cx="${f(x-w*.15)}" cy="${f(y-h*.25)}" rx="${f(w*.55)}" ry="${f(h*.4)}" fill="var(--stone2)" opacity=".55"/>`}
+function rock(r,x,y,w){const h=w*.75;return `<ellipse cx="${f(x+w*.1)}" cy="${f(y+2)}" rx="${f(w*1.15)}" ry="${f(w*.22)}" fill="var(--moss3)" opacity=".6"/><path d="M${f(x-w)} ${f(y)} Q${f(x-w*1.02)} ${f(y-h*.7)} ${f(x-w*.35)} ${f(y-h)} Q${f(x+w*.3)} ${f(y-h*1.12)} ${f(x+w*.8)} ${f(y-h*.55)} Q${f(x+w*1.05)} ${f(y-h*.2)} ${f(x+w)} ${f(y)}Z" fill="var(--stone)"/><path d="M${f(x-w*.75)} ${f(y-h*.55)} Q${f(x-w*.3)} ${f(y-h*.95)} ${f(x+w*.25)} ${f(y-h*.9)}" stroke="var(--stone2)" stroke-width="${f(w*.12)}" fill="none" stroke-linecap="round"/><path d="M${f(x+w*.2)} ${f(y)} Q${f(x+w*.7)} ${f(y-h*.3)} ${f(x+w*.85)} ${f(y-h*.5)} Q${f(x+w)} ${f(y-h*.2)} ${f(x+w)} ${f(y)}Z" fill="var(--stone3)" opacity=".5"/>`}
+function lantern(x,y,h){const w=h*.32;return `<g><rect x="${f(x-w*.55)}" y="${f(y-h*.08)}" width="${f(w*1.1)}" height="${f(h*.08)}" fill="var(--stone3)"/><rect x="${f(x-w*.18)}" y="${f(y-h*.5)}" width="${f(w*.36)}" height="${f(h*.42)}" fill="var(--stone)"/><rect x="${f(x-w*.5)}" y="${f(y-h*.58)}" width="${f(w)}" height="${f(h*.08)}" fill="var(--stone2)"/><rect x="${f(x-w*.38)}" y="${f(y-h*.78)}" width="${f(w*.76)}" height="${f(h*.2)}" fill="var(--stone)"/><rect x="${f(x-w*.2)}" y="${f(y-h*.74)}" width="${f(w*.4)}" height="${f(h*.12)}" fill="var(--lamp)"/><path d="M${f(x-w*.9)} ${f(y-h*.76)} Q${f(x-w*.4)} ${f(y-h*.84)} ${f(x)} ${f(y-h*.95)} Q${f(x+w*.4)} ${f(y-h*.84)} ${f(x+w*.9)} ${f(y-h*.76)}Z" fill="var(--stone2)"/><circle cx="${f(x)}" cy="${f(y-h*.97)}" r="${f(w*.12)}" fill="var(--stone)"/></g>`}
+function andon(x,y,h){const w=h*.45;return `<ellipse cx="${f(x)}" cy="${f(y-h*.5)}" rx="${f(w*1.6)}" ry="${f(h*.9)}" fill="var(--glow)" opacity=".22"/><rect x="${f(x-w/2)}" y="${f(y-h*.85)}" width="${f(w)}" height="${f(h*.7)}" fill="var(--lamp)" stroke="var(--tie)" stroke-width="1.5"/><path d="M${f(x-w*.7)} ${f(y-h*.85)} L${f(x)} ${f(y-h)} L${f(x+w*.7)} ${f(y-h*.85)}Z" fill="var(--tie)"/><line x1="${f(x)}" y1="${f(y-h*.15)}" x2="${f(x)}" y2="${f(y)}" stroke="var(--tie)" stroke-width="2"/>`}
+const star=R=>{let d='';for(let i=0;i<14;i++){const a=i*Math.PI/7-Math.PI/2,rr=i%2?R*.45:R*(i%4===0?1:.85);d+=(i?'L':'M')+f(Math.cos(a)*rr)+' '+f(Math.sin(a)*rr)}return d+'Z'};
+
 function draw(){
- const W=box.clientWidth;if(!W)return;const tall=W<720;const H=Math.round(tall?W*1.55:Math.min(W*.58,820));
- box.style.height=H+'px';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const r=rng(11);const k=tall?Math.min(.9,Math.max(.6,W/520)):Math.min(1.1,Math.max(.6,W/1200));
- const G0=H*(tall?.40:.50),G1=H;            // 地面の奥と手前
- const lerp=(a,b,t)=>a+(b-a)*t;const yAt=t=>lerp(G0+H*.03,G1-H*.06,t);
- const gl=t=>W*lerp(.47,tall?.34:.37,t),gr=t=>W*lerp(.61,tall?.62:.64,t); // 白砂の左右
- const el=t=>W*lerp(tall?.93:.90,tall?.84:.82,t);                          // 縁側の内側の縁
- let s='';
- // 空
+ const W=box.clientWidth;if(!W)return;const tall=W<720;
+ const H=Math.round(tall?W*1.3:Math.min(W*.56,800));box.style.height=H+'px';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const k=tall?Math.max(.55,W/560):Math.min(1.15,Math.max(.6,W/1200));
+ const r=rng(23);let s='';
+ const G0=H*(tall?.46:.52);                 // 苔の奥の縁（竹垣の足元）
+ const fT=G0-H*(tall?.15:.2);                // 竹垣の上端
+ const yAt=t=>lerp(G0,H,t);
+ const gl=t=>W*lerp(tall?.40:.44,tall?.18:.30,t),gr=t=>W*lerp(tall?.56:.60,tall?.70:.70,t);
+ const el=t=>W*lerp(tall?.90:.86,tall?.80:.76,t);
  s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
- <linearGradient id="mossg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--moss2)"/><stop offset="1" stop-color="var(--moss1)"/></linearGradient></defs>`;
+ <linearGradient id="moss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--moss2)"/><stop offset="1" stop-color="var(--moss1)"/></linearGradient>
+ <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rake)"/><stop offset=".4" stop-color="var(--gravel)"/></linearGradient>
+ <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--trunk)" stop-opacity="0"/><stop offset="1" stop-color="var(--trunk)" stop-opacity=".28"/></linearGradient></defs>`;
  s+=`<rect width="${W}" height="${G0}" fill="url(#sky)"/>`;
- // 塀の向こうの木々
- for(let i=0;i<14;i++){const x=r()*W,rad=(30+r()*40)*k;s+=`<circle cx="${x.toFixed(0)}" cy="${(G0-H*.2-r()*H*.05).toFixed(0)}" r="${rad.toFixed(0)}" fill="var(--far)" opacity=".9"/>`}
+ // 塀の向こう：木々と蔵の屋根
+ const hx=W*(tall?.30:.36),hw=W*(tall?.36:.22),hTop=fT-H*(tall?.1:.14);
+ s+=`<rect x="${f(hx)}" y="${f(hTop+H*.03)}" width="${f(hw)}" height="${f(fT-hTop)}" fill="var(--wall)"/><path d="M${f(hx-hw*.12)} ${f(hTop+H*.04)} L${f(hx+hw*.12)} ${f(hTop)} L${f(hx+hw*.88)} ${f(hTop)} L${f(hx+hw*1.12)} ${f(hTop+H*.04)}Z" fill="var(--roofb)"/>`;
+ for(let i=0;i<7;i++)s+=`<line x1="${f(hx+hw*(.1+i*.13))}" y1="${f(hTop+H*.035)}" x2="${f(hx+hw*(.1+i*.13))}" y2="${f(fT)}" stroke="var(--roofb)" stroke-opacity=".35"/>`;
+ for(const [cx,rx] of [[.08,.12],[.22,.08],[.7,.13],[.86,.1],[.6,.06]]){s+=cluster(r,W*cx,fT-H*.07,W*rx,H*.08,60,['--far2','--far1'],10*k,20*k)}
  // 竹垣
- const fT=G0-H*.16;s+=`<rect x="0" y="${fT}" width="${W}" height="${G0-fT+2}" fill="var(--fence)"/>`;
- for(let x=0;x<W;x+=Math.max(7,11*k))s+=`<line x1="${x}" y1="${fT}" x2="${x}" y2="${G0}" stroke="var(--fence2)" stroke-width="${Math.max(1,2*k)}"/>`;
- for(const f of[.18,.5,.82]){const y=fT+(G0-fT)*f;s+=`<rect x="0" y="${y-3*k}" width="${W}" height="${6*k}" fill="var(--fence2)"/>`;for(let x=20;x<W;x+=60*k)s+=`<rect x="${x}" y="${y-4*k}" width="${4*k}" height="${8*k}" fill="var(--ink)" opacity=".7"/>`}
- s+=`<rect x="0" y="${fT-5*k}" width="${W}" height="${6*k}" fill="var(--fence2)"/>`;
- // 苔の地面
- s+=`<rect x="0" y="${G0}" width="${W}" height="${G1-G0}" fill="url(#mossg)"/>`;
- for(let i=0;i<22;i++){const t=r(),x=r()*W,y=yAt(t);s+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(30+r()*60)*(.4+t)*k}" ry="${(6+r()*10)*(.4+t)*k}" fill="var(--moss3)" opacity=".55"/>`}
- // 白砂
- s+=`<path d="M${gl(0)} ${G0} L${gr(0)} ${G0} L${gr(1)} ${G1} L${gl(1)} ${G1}Z" fill="var(--gravel)"/>`;
- for(let i=0;i<9;i++){const t=i/9;s+=`<line x1="${gl(t)}" y1="${yAt(t)}" x2="${gr(t)}" y2="${yAt(t)}" stroke="var(--gravel2)" stroke-width="1" opacity=".7"/>`}
- // 石灯籠と庭石
- const lx=W*(tall?.16:.42),ly=G0+H*.025,lh=H*(tall?.07:.10);
- s+=`<g fill="var(--stone)" stroke="var(--ink)" stroke-opacity=".25"><rect x="${lx-4*k}" y="${ly-lh*.55}" width="${8*k}" height="${lh*.55}"/><rect x="${lx-10*k}" y="${ly-lh*.8}" width="${20*k}" height="${lh*.26}"/><path d="M${lx-17*k} ${ly-lh*.8} L${lx} ${ly-lh} L${lx+17*k} ${ly-lh*.8}Z"/></g><rect x="${lx-5*k}" y="${ly-lh*.74}" width="${10*k}" height="${lh*.12}" fill="var(--lamp)"/>`;
- const rock=(x,y,w)=>`<path d="M${x-w} ${y} Q${x-w*.9} ${y-w*.8} ${x-w*.1} ${y-w*.9} Q${x+w*.8} ${y-w*.8} ${x+w} ${y}Z" fill="var(--stone)"/><path d="M${x-w*.6} ${y-w*.55} Q${x} ${y-w*.85} ${x+w*.5} ${y-w*.6}" stroke="var(--bg)" stroke-opacity=".5" fill="none"/>`;
- s+=rock(gl(.35)-6*k,yAt(.35)+4,22*k)+rock(gr(.7)+14*k,yAt(.7)+6,30*k);
- // 縁側（右）と軒
- s+=`<path d="M${el(0)} ${G0} L${W} ${G0} L${W} ${G1} L${el(1)} ${G1}Z" fill="var(--wood)"/>`;
- for(let i=1;i<7;i++){const f=i/7;s+=`<line x1="${lerp(el(0),W,f)}" y1="${G0}" x2="${lerp(el(1),W,f)}" y2="${G1}" stroke="var(--ink)" stroke-opacity=".3"/>`}
- s+=`<path d="M${el(0)} ${G0} L${el(1)} ${G1}" stroke="var(--wood2)" stroke-width="${5*k}"/>`;
- const px=W*(tall?.9:.88);s+=`<rect x="${px}" y="0" width="${Math.max(8,16*k)}" height="${yAt(.45)}" fill="var(--wood2)"/>`;
- s+=`<path d="M${W*(tall?.55:.62)} 0 L${W} 0 L${W} ${H*(tall?.06:.12)} Z" fill="var(--roof)"/>`;
- for(let i=0;i<8;i++){const f=i/8;s+=`<line x1="${lerp(W*(tall?.55:.62),W,f)}" y1="0" x2="${lerp(W*(tall?.55:.62),W,f)+12*k}" y2="${H*(tall?.06:.12)*f+4}" stroke="var(--wood)" stroke-opacity=".6"/>`}
- s+=`<text x="${(el(1)+W)/2}" y="${G1-14}" text-anchor="middle" class="lbl" style="fill:#f3eee2;stroke:var(--wood)">縁側</text>`;
- // 飛び石（年）と植物の位置
- const vis=A.filter(a=>stageAt(a,state.year)).sort((a,b)=>a.start-b.start);
- const N=A.length;const all=A.slice().sort((a,b)=>a.start-b.start);
- pos={};let side=0;const cnt={L:0,R:0};
- all.forEach((a,j)=>{const t=(j+.5)/N;const right=(j%3===1);const sd=right?'R':'L';const n=cnt[sd]++;
-  const x=right?lerp(gr(t)+20*k,el(t)-24*k,n%2?.75:.3):lerp(W*.05,gl(t)-18*k,n%2?.3:.78);pos[a.id]={x,y:yAt(t),t}});
- const path=t=>lerp(gl(t),gr(t),.5+Math.sin(t*5)*.18);
- for(let i=0;i<14;i++){const t=(i+.5)/14;const w=lerp(9,34,t)*k;s+=`<ellipse cx="${path(t)}" cy="${yAt(t)}" rx="${w}" ry="${w*.38}" fill="var(--step)"/><ellipse cx="${path(t)}" cy="${yAt(t)-w*.08}" rx="${w*.8}" ry="${w*.25}" fill="var(--bg)" opacity=".18"/>`}
- const years=[...new Set(all.map(a=>a.start))];
- for(const y of years){const ts=all.filter(a=>a.start===y).map(a=>pos[a.id].t);const t=ts.reduce((p,c)=>p+c,0)/ts.length;const on=y<=state.year;
-  s+=`<text x="${path(t)}" y="${yAt(t)+5}" text-anchor="middle" class="yrl${on?'':' off'}" style="font-size:${Math.round(lerp(13,19,t))}px">${y}</text>`}
- // 選んだ植物のつながり
- if(state.sel){for(const a of A){if(!a.parent||(a.id!==state.sel&&a.parent!==state.sel))continue;const p=pos[a.parent],q=pos[a.id];if(!stageAt(a,state.year)||!stageAt(byId[a.parent],state.year))continue;
-  s+=`<path class="rz on" d="M${p.x} ${p.y} Q${(p.x+q.x)/2} ${Math.max(p.y,q.y)+40*k} ${q.x} ${q.y}"/>`}}
- // 植物（奥から順に）
- for(const a of vis.slice().sort((a,b)=>pos[a.id].y-pos[b.id].y)){const st=stageAt(a,state.year);const p=pos[a.id];const sc=k*lerp(.62,1.15,p.t);
-  pl=`<g class="pl${state.sel===a.id?' sel':''}" data-id="${a.id}" role="button" tabindex="0" aria-label="${esc(a.t)}、${STAGES[st]}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">${plant(a.id,st,sc)}<rect class="hit" x="${-40*sc-6}" y="${-110*sc}" width="${80*sc+12}" height="${110*sc+26}" fill="transparent"/><text class="lbl" x="0" y="${(16+4*p.t).toFixed(0)}" text-anchor="middle" style="font-size:${Math.round(lerp(12,14,p.t))}px${st==='fallen'?';fill:var(--mute)':''}">${esc(a.t)}</text></g>`;s+=pl}
- // 手前の紅葉の枝
- const mr=rng(5);const bx0=-10,by0=H*(tall?.30:.75),bx1=W*(tall?.55:.42),by1=-10;
- s+=`<path d="M${bx0} ${by0} C${W*.06} ${H*.35} ${W*.12} ${H*.1} ${bx1} ${by1}" stroke="var(--trunk)" stroke-width="${16*k}" fill="none" stroke-linecap="round"/>`;
- s+=`<path d="M${W*.07} ${H*.22} Q${W*.18} ${H*.16} ${W*(tall?.4:.3)} ${H*.18}" stroke="var(--trunk)" stroke-width="${6*k}" fill="none"/>`;
- for(let i=0;i<(tall?55:90);i++){const t=mr();const x=lerp(0,W*(tall?.58:.46),mr()),y=mr()*H*(tall?.17:.22)*(1-x/W*.8);const R=(5+mr()*6)*k;const col=mr()<.7?'--momiji':'--momiji2';
-  s+=`<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(mr()*360).toFixed(0)})" d="${star(R)}" fill="var(${col})" opacity="${(.75+mr()*.25).toFixed(2)}"/>`}
+ s+=`<rect x="0" y="${f(fT)}" width="${W}" height="${f(G0-fT+2)}" fill="var(--fence)"/>`;
+ const sw=Math.max(7,12*k);for(let x=0;x<W;x+=sw)s+=`<rect x="${f(x)}" y="${f(fT)}" width="${f(sw*.18)}" height="${f(G0-fT)}" fill="var(--fence2)" opacity=".75"/>`;
+ for(const q of[.2,.52,.84]){const y=fT+(G0-fT)*q;s+=`<rect x="0" y="${f(y-3*k)}" width="${W}" height="${f(6*k)}" rx="3" fill="var(--fence2)"/>`;for(let x=30*k;x<W;x+=70*k)s+=`<rect x="${f(x)}" y="${f(y-4.5*k)}" width="${f(5*k)}" height="${f(9*k)}" fill="var(--tie)" opacity=".8"/>`}
+ s+=`<rect x="0" y="${f(fT-6*k)}" width="${W}" height="${f(7*k)}" rx="3" fill="var(--fence2)"/>`;
+ // 苔
+ s+=`<rect x="0" y="${f(G0)}" width="${W}" height="${f(H-G0)}" fill="url(#moss)"/>`;
+ for(let i=0;i<26;i++){const t=r(),x=r()*W,y=yAt(t);const sc=.35+t;s+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f((40+r()*70)*sc*k)}" ry="${f((7+r()*10)*sc*k)}" fill="var(${r()<.5?'--moss3':'--moss4'})" opacity="${r()<.5?.45:.3}"/>`}
+ // 白砂と砂紋
+ s+=`<path d="M${f(gl(0))} ${f(G0)} Q${f(gl(.5)-W*.03)} ${f(yAt(.5))} ${f(gl(1))} ${H} L${f(gr(1))} ${H} Q${f(gr(.5)+W*.02)} ${f(yAt(.5))} ${f(gr(0))} ${f(G0)}Z" fill="url(#gr)"/>`;
+ for(let i=1;i<16;i++){const t=(i/16)**1.3;s+=`<line x1="${f(gl(t)+4)}" y1="${f(yAt(t))}" x2="${f(gr(t)-4)}" y2="${f(yAt(t))}" stroke="var(--rake)" stroke-width="${f(lerp(.6,1.6,t))}"/>`}
+ // 飛び石
+ const path=t=>lerp(gl(t),gr(t),.48+Math.sin(t*4.2+.6)*.14);
+ const sr=rng(5);for(let i=0;i<12;i++){const t=((i+.6)/12)**1.25;const w=lerp(10,52,t)*k;s+=stone(sr,path(t)+(i%2?1:-1)*w*.25,yAt(t),w,w*.36)}
+ // 左：岩組と枝垂れ紅葉
+ const lr=rng(9);const mx=W*(tall?.2:.27),my=yAt(tall?.12:.10);
+ s+=`<ellipse cx="${f(mx)}" cy="${f(my+4*k)}" rx="${f(W*(tall?.17:.11))}" ry="${f(14*k)}" fill="var(--moss3)" opacity=".7"/>`;
+ s+=`<path d="M${f(mx-4*k)} ${f(my)} Q${f(mx-2*k)} ${f(my-50*k)} ${f(mx+6*k)} ${f(my-80*k)}" stroke="var(--trunk)" stroke-width="${f(7*k)}" fill="none"/>`;
+ s+=cluster(lr,mx,my-60*k,W*(tall?.16:.105),70*k,tall?260:340,['--m1','--m2','--m3','--m4'],3.2*k,6.5*k);
+ s+=rock(lr,mx+W*(tall?.02:.07),yAt(tall?.30:.32),34*k)+rock(lr,mx-W*(tall?.08:.05),yAt(tall?.36:.38),24*k)+rock(lr,mx+W*(tall?.12:.12),yAt(tall?.42:.44),18*k);
+ // 灯籠
+ s+=lantern(W*(tall?.06:.12),yAt(tall?.28:.24),(tall?110:150)*k);
+ // 右奥：支柱のある若いもみじ
+ const tx=W*(tall?.68:.70),ty=yAt(.10),th=(tall?190:250)*k;
+ s+=`<path d="M${f(tx)} ${f(ty)} Q${f(tx-14*k)} ${f(ty-th*.5)} ${f(tx+10*k)} ${f(ty-th)}" stroke="var(--trunk)" stroke-width="${f(5*k)}" fill="none"/><path d="M${f(tx-4*k)} ${f(ty-th*.45)} Q${f(tx+30*k)} ${f(ty-th*.6)} ${f(tx+56*k)} ${f(ty-th*.75)}" stroke="var(--trunk)" stroke-width="${f(2.6*k)}" fill="none"/>`;
+ for(const [dx,dy,rx] of [[10,1,46],[56,.78,36],[-26,.7,34],[-6,.5,26]])s+=cluster(lr,tx+dx*k,ty-th*dy,rx*k,rx*.55*k,70,['--g2','--g3','--g4'],3*k,6*k);
+ s+=`<line x1="${f(tx-40*k)}" y1="${f(ty+2)}" x2="${f(tx-2*k)}" y2="${f(ty-th*.42)}" stroke="var(--fence2)" stroke-width="${f(3*k)}"/><line x1="${f(tx+36*k)}" y1="${f(ty+4)}" x2="${f(tx+2*k)}" y2="${f(ty-th*.42)}" stroke="var(--fence2)" stroke-width="${f(3*k)}"/>`;
+ // 刈り込み（右手前）と小さな植え込み
+ const kr=rng(31);
+ for(const [cx,t,rx] of (tall?[[.72,.45,40],[.62,.62,30],[.10,.62,34]]:[[.68,.40,52],[.74,.58,40],[.08,.60,46],[.40,.03,26]])){const x=W*cx,y=yAt(t);s+=`<ellipse cx="${f(x)}" cy="${f(y+3)}" rx="${f(rx*1.1*k)}" ry="${f(rx*.22*k)}" fill="var(--moss3)" opacity=".7"/>`+cluster(kr,x,y-rx*.42*k,rx*k,rx*.5*k,Math.round(rx*2.4),['--g1','--g2','--g3','--g4'],3*k,6*k)}
+ // 置き行灯
+ s+=andon(gr(.55)-8*k,yAt(.55),46*k)+andon(gl(.82)+6*k,yAt(.82),58*k);
+ // 縁側と軒
+ s+=`<path d="M${f(el(0))} ${f(G0)} L${W} ${f(G0)} L${W} ${H} L${f(el(1))} ${H}Z" fill="var(--wood)"/>`;
+ for(let i=1;i<8;i++){const q=i/8;s+=`<line x1="${f(lerp(el(0),W,q))}" y1="${f(G0)}" x2="${f(lerp(el(1),W,q))}" y2="${H}" stroke="var(--wood2)" stroke-opacity=".55"/>`}
+ s+=`<path d="M${f(el(0))} ${f(G0)} L${f(el(1))} ${H}" stroke="var(--wood2)" stroke-width="${f(7*k)}"/><path d="M${f(el(0))} ${f(G0)} L${f(el(1))} ${H} L${f(el(1)-W*.05)} ${H} Z" fill="var(--trunk)" opacity=".18"/>`;
+ const px=W*(tall?.88:.83);s+=`<rect x="${f(px)}" y="0" width="${f(Math.max(9,18*k))}" height="${f(yAt(.06))}" fill="var(--wood2)"/><rect x="${f(px)}" y="0" width="${f(Math.max(3,5*k))}" height="${f(yAt(.06))}" fill="var(--wood)" opacity=".6"/>`;
+ const ex=W*(tall?.5:.58),eh=H*(tall?.07:.12);
+ s+=`<path d="M${f(ex)} 0 L${W} 0 L${W} ${f(eh)} Z" fill="var(--roof)"/>`;for(let i=1;i<10;i++){const q=i/10;s+=`<line x1="${f(lerp(ex,W,q))}" y1="0" x2="${f(lerp(ex,W,q)+8*k)}" y2="${f(eh*q)}" stroke="var(--wood)" stroke-opacity=".7" stroke-width="${f(2*k)}"/>`}
+ s+=`<rect x="${f(el(0))}" y="0" width="${f(W-el(0))}" height="${H}" fill="url(#shade)" opacity=".6"/>`;
+ // 手前：紅葉の枝
+ const mr=rng(7);const bx1=W*(tall?.6:.46);
+ s+=`<path d="M-12 ${f(H*(tall?.42:.82))} C${f(W*.05)} ${f(H*.4)} ${f(W*.1)} ${f(H*.12)} ${f(bx1)} -10" stroke="var(--trunk)" stroke-width="${f(18*k)}" fill="none" stroke-linecap="round"/><path d="M${f(W*.06)} ${f(H*.2)} Q${f(W*.17)} ${f(H*.13)} ${f(W*(tall?.42:.32))} ${f(H*.16)}" stroke="var(--trunk)" stroke-width="${f(6*k)}" fill="none"/><path d="M${f(W*.12)} ${f(H*.08)} Q${f(W*.2)} ${f(H*.04)} ${f(W*.28)} ${f(H*.07)}" stroke="var(--trunk)" stroke-width="${f(4*k)}" fill="none"/>`;
+ const lv=(x,y,R,c,o)=>`<path transform="translate(${f(x)} ${f(y)}) rotate(${(mr()*360).toFixed(0)})" d="${star(R)}" fill="var(${c})" opacity="${o}"/>`;
+ for(let i=0;i<(tall?110:170);i++){const x=lerp(-10,W*(tall?.62:.5),mr()**.9);const y=mr()*H*(tall?.2:.26)*(1-x/W*.9);s+=lv(x,y,(6+mr()*7)*k,['--m2','--m3','--m4'][Math.floor(mr()*3)],(.8+mr()*.2).toFixed(2))}
+ // 落ちる紅葉（ひとつだけの動き）
+ for(let i=0;i<6;i++){const x=W*(.08+mr()*.4),y=H*(.1+mr()*.12);s+=`<g transform="translate(${f(x)} ${f(y)})"><g class="fall" style="--d:${(9+mr()*7).toFixed(1)}s;--dl:-${(mr()*14).toFixed(1)}s;--fx:${f((mr()-.3)*W*.15)}px;--fy:${f(H*(.55+mr()*.3))}px">${`<path d="${star(6*k)}" fill="var(--m4)"/>`}</g></g>`}
  svg.innerHTML=s;
 }
-var pl='';
-function star(R){let d='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?R*.42:R;d+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}return d+'Z'}
-let pos={};
 const ro=new ResizeObserver(draw);ro.observe(box);
-
-// 凡例：成長段階
-document.getElementById('legend').innerHTML=Object.keys(STAGES).map(s=>`<div><svg viewBox="-55 -135 110 143" aria-hidden="true"><g transform="translate(0 0)">${plant('legend-'+s,s,.75)}</g></svg><b>${STAGES[s]}</b>${STAGE_NOTE[s]}</div>`).join('');
-
-// 時の物差し
-const yr=document.getElementById('yr'),yrv=document.getElementById('yrv');
-yr.addEventListener('input',()=>{state.year=+yr.value;yrv.textContent=yr.value;draw()});
-
-// いま芽吹いているもの・花
-const cur=A.filter(a=>['sprout','sapling','branching','bloom'].includes(stageAt(a,2026))&&a.start>=2025);
-const card=a=>{const st=stageAt(a,2026);return `<button class="card" data-id="${a.id}"><svg viewBox="-36 -92 72 100" aria-hidden="true">${plant(a.id,st,.72)}</svg><h3>${esc(a.t)}</h3><span class="st">${STAGES[st]}　${a.start}年から</span><p>${esc(a.s)}</p></button>`};
-document.getElementById('now').innerHTML=cur.map(card).join('');
-
-// 年輪
-const years=[2022,2023,2024,2025,2026];
-let rs='';years.forEach((y,i)=>{const rad=30+i*26;rs+=`<circle cx="160" cy="160" r="${rad}" fill="none" stroke="var(--soil)" stroke-width="${i===4?2:1}" opacity="${.35+i*.12}"/>`;
- A.filter(a=>a.start===y).forEach((a,j,arr)=>{const an=-Math.PI/2+(j+.5)/arr.length*Math.PI*2+i;const st=stageAt(a,2026);rs+=`<circle cx="${(160+Math.cos(an)*rad).toFixed(1)}" cy="${(160+Math.sin(an)*rad).toFixed(1)}" r="5" fill="var(${st==='fallen'?'--kare':st==='bloom'?'--shu':'--deep'})"/>`})});
-rs+=`<circle cx="160" cy="160" r="6" fill="var(--soil)"/><text x="160" y="${160+30+4*26+22}" text-anchor="middle" class="lbl" style="font-size:13px">外側が2026年</text>`;
-document.getElementById('ringsvg').innerHTML=rs;
-document.getElementById('years').innerHTML=years.slice().reverse().map(y=>`<div class="yr"><h3>${y}</h3><ul>${A.filter(a=>a.start===y).map(a=>{const st=stageAt(a,2026);const p=a.parent?byId[a.parent]:null;const ch=kids(a.id);
- return `<li><button data-id="${a.id}"><b>${esc(a.t)}</b><span class="tag${st==='fallen'?' f':st==='bloom'?' b':''}">${STAGES[st]}</span>${p?`<span class="from">${esc(p.t)}から生えた${a.guess&&a.guess.includes('派生')?'（仮）':''}</span>`:''}${ch.length?`<span class="from">ここから：${ch.map(c=>esc(c.t)).join('、')}</span>`:''}</button></li>`}).join('')}</ul></div>`).join('')+`<p class="note">2024年以前の時期は「〜2024」としていただいた情報から仮に割り振っています。</p>`;
-
-// 種と縁側
-document.getElementById('sd').innerHTML=SEEDS.map(s=>`<div class="pack"><h3>${esc(s.t)}</h3><p>${esc(s.s)}</p></div>`).join('');
-document.getElementById('pp').innerHTML=PEOPLE.map(p=>`<div><b>${esc(p.n)}</b><span>${esc(p.k)}</span><br>${p.a.map(id=>`<button data-id="${id}">${esc(byId[id].t)}</button>`).join('')}</div>`).join('');
-
-// 札（詳細パネル）
-const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
-function open(id){const a=byId[id];if(!a)return;state.sel=id;const st=stageAt(a,2026);const p=a.parent?byId[a.parent]:null;const ch=kids(id);const ar=AREAS.find(x=>x.id===a.area);
- pbody.innerHTML=`<svg class="big" viewBox="-50 -128 100 140" aria-hidden="true">${plant(a.id,st,1.05)}</svg><h3 id="ptitle">${esc(a.t)}</h3><p class="meta">${ar.name}　${STAGES[st]}（${STAGE_NOTE[st]}）</p><p>${esc(a.s)}</p>
- <dl><dt>始まり</dt><dd>${a.start}年</dd>${p?`<dt>生えた元</dt><dd><button data-id="${p.id}">${esc(p.t)}</button></dd>`:''}${ch.length?`<dt>ここから</dt><dd>${ch.map(c=>`<button data-id="${c.id}">${esc(c.t)}</button>`).join('')}</dd>`:''}${a.link?`<dt>見る</dt><dd><a href="${esc(a.link)}" target="_blank" rel="noopener">公開ページを開く</a></dd>`:''}${a.guess?`<dt>仮置き</dt><dd class="sample">${esc(a.guess)}</dd>`:''}</dl>
- <div class="story">この活動の物語はまだ書かれていません。書き足すと、ここに五つの段で並びます。<ol><li>種をまく</li><li>芽が出る</li><li>枝を伸ばす</li><li>花が咲く</li><li>実を結ぶ</li></ol></div>`;
- panel.classList.add('open');panel.setAttribute('aria-hidden','false');if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);draw();document.getElementById('px').focus({preventScroll:true})}
-function openSeed(id){const s=SEEDS.find(x=>x.id===id);state.sel=null;pbody.innerHTML=`<svg class="big" viewBox="-50 -60 100 70" aria-hidden="true">${plant(s.id,'seed',2.2)}</svg><h3 id="ptitle">${esc(s.t)}</h3><p class="meta">まだ植えていない種</p><p>${esc(s.s)}</p><p class="sample">試作用の仮の種です。</p>`;panel.classList.add('open');panel.setAttribute('aria-hidden','false')}
-function close(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');state.sel=null;draw()}
-document.getElementById('px').addEventListener('click',close);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close();if((e.key==='Enter'||e.key===' ')&&e.target.closest){const g=e.target.closest('[data-id],[data-seed],[data-area]');if(g&&g.tagName!=='BUTTON'){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
-document.addEventListener('click',e=>{const ar=e.target.closest('[data-area]');if(ar){state.area=state.area===ar.dataset.area?null:ar.dataset.area;draw();return}
- const sd=e.target.closest('[data-seed]');if(sd){openSeed(sd.dataset.seed);return}
- const t=e.target.closest('[data-id]');if(t&&!t.classList.contains('chip'))open(t.dataset.id)});
-const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])open(h)};
-window.addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
 </body>
