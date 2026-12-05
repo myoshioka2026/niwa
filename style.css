@@ -126,3 +126,13 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .enso b.l3{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.02em;writing-mode:horizontal-tb}
 .shot.empty{aspect-ratio:auto;min-height:180px}
 @media (max-width:720px){.shot.empty{width:100%;min-height:72px}}
+/* トップの動き（motion.js） */
+.stage .fx{position:absolute;inset:0;pointer-events:none}
+.stage canvas.fx{width:100%;height:100%}
+.mist{background:radial-gradient(38% 9% at 30% 34%,#fffdf8b0,#fff0 70%),radial-gradient(30% 7% at 72% 40%,#fffdf899,#fff0 70%);opacity:.7;animation:mist 46s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-5%)}to{transform:translateX(6%)}}
+.glow{inset:auto;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#ffd98aa0,#ffc56a40 40%,#ffc56a00 70%);mix-blend-mode:screen;animation:flick 3.2s infinite}
+.g1{left:20%;top:38.5%}.g2{left:86.5%;top:32.5%;width:7%;animation-duration:4.1s;animation-delay:-1.3s}
+@keyframes flick{0%,100%{opacity:.75}18%{opacity:.95}22%{opacity:.7}47%{opacity:1}52%{opacity:.8}76%{opacity:.92}}
+.stage.still .fx{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.stage .fx{display:none}}
