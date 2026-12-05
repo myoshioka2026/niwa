@@ -97,7 +97,7 @@ a:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
 
 <header class="hero" id="garden">
  <div id="map"><svg id="g" role="img" aria-label="縁側から眺める日本庭園。竹垣、苔、白砂に飛び石、紅葉"></svg></div>
- <div class="title"><h1>庭</h1><p>吉岡真宏の、育てている途中の庭</p><span class="seal">真宏</span></div>
+ <div class="title"><h1>庭</h1><p>育てている途中の庭</p><span class="seal">真宏</span></div>
 </header>
 
 <section class="band" id="roots"><div class="wrap">
@@ -220,7 +220,7 @@ function draw(){
  // 灯籠
  s+=lantern(W*(tall?.06:.12),yAt(tall?.28:.24),(tall?110:150)*k);
  // 右奥：支柱のある若いもみじ
- const tx=W*(tall?.68:.70),ty=yAt(.10),th=(tall?190:250)*k;
+ const tx=W*(tall?.36:.53),ty=yAt(.02),th=(tall?190:250)*k;
  s+=`<path d="M${f(tx)} ${f(ty)} Q${f(tx-14*k)} ${f(ty-th*.5)} ${f(tx+10*k)} ${f(ty-th)}" stroke="var(--trunk)" stroke-width="${f(5*k)}" fill="none"/><path d="M${f(tx-4*k)} ${f(ty-th*.45)} Q${f(tx+30*k)} ${f(ty-th*.6)} ${f(tx+56*k)} ${f(ty-th*.75)}" stroke="var(--trunk)" stroke-width="${f(2.6*k)}" fill="none"/>`;
  for(const [dx,dy,rx] of [[10,1,46],[56,.78,36],[-26,.7,34],[-6,.5,26]])s+=cluster(lr,tx+dx*k,ty-th*dy,rx*k,rx*.55*k,70,['--g2','--g3','--g4'],3*k,6*k);
  s+=`<line x1="${f(tx-40*k)}" y1="${f(ty+2)}" x2="${f(tx-2*k)}" y2="${f(ty-th*.42)}" stroke="var(--fence2)" stroke-width="${f(3*k)}"/><line x1="${f(tx+36*k)}" y1="${f(ty+4)}" x2="${f(tx+2*k)}" y2="${f(ty-th*.42)}" stroke="var(--fence2)" stroke-width="${f(3*k)}"/>`;
