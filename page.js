@@ -4,12 +4,10 @@ const id=document.body.dataset.page;const P=PAGES[id];const C=CONTENT[id];
 document.documentElement.style.setProperty('--ac',P.c);document.documentElement.style.setProperty('--ac2',P.c2);
 document.title=`${P.en} ${P.k} | 庭 吉岡真宏`;
 const nav=ORDER.map(p=>`<a href="${p}.html"${p===id?' aria-current="page"':''}>${PAGES[p].en}<small>${PAGES[p].k}</small></a>`).join('');
-const list=a=>`<ul class="list">${a.map(r=>`<li><span class="k">${esc(r.en)}<small>${esc(r.ja||'')}</small></span><div><span class="t">${esc(r.t)}</span>${r.s||r.link?`<span class="s">${esc(r.s||'')}${r.link?`　<a href="${esc(r.link)}" target="_blank" rel="noopener">見る →</a>`:''}</span>`:''}</div></li>`).join('')}</ul>`;
-let body='';
-if(id==='garden')body=`<p class="lead">${esc(C.lead)}</p>`+list(C.rows);
-else if(id==='rings')body=C.map(y=>`<section class="yr"><h2>${esc(y.y)}</h2><ul>${y.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`).join('');
-else if(!C)body=`<p class="empty">${esc(EMPTY[id])}</p>`;
-else body=list(C);
+const list=a=>`<ul class="list">${a.map(r=>`<li><span class="k">${esc(r.en)}<small>${esc(r.ja||'')}</small></span><div><span class="t">${esc(r.t)}</span>${r.s||r.link?`<span class="s">${esc(r.s||'')}${r.link?`${r.s?'　':''}<a href="${esc(r.link)}" target="_blank" rel="noopener">見る →</a>`:''}</span>`:''}</div></li>`).join('')}</ul>`;
+const years=a=>a.map(y=>`<section class="yr"><h3>${esc(y.y)}</h3><ul>${y.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`).join('');
+const sec=s=>`<section class="sec"><h2>${esc(s.en)}<small>${esc(s.ja)}</small></h2>${s.rows?list(s.rows):s.years?years(s.years):`<p class="empty">${esc(s.empty)}</p>`}${s.more?`<p class="more"><a href="${s.more}.html">${PAGES[s.more].en} ${PAGES[s.more].k} でくわしく →</a></p>`:''}</section>`;
+const body=(C.lead?`<p class="lead">${esc(C.lead)}</p>`:'')+C.sections.map(sec).join('');
 const hero=id==='garden'
  ?`<div class="hero me"><div class="wash"></div><div><p class="en">${P.en}<small>${P.k}　${P.d}</small></p><h1 class="fude">${esc(SITE.name)}</h1></div></div>`
  :`<div class="hero"><div class="wash"></div><div class="enso">${brushEnso()}<b class="fude" style="color:${P.c}">${esc(P.k)}</b></div><div><h1>${P.en}</h1><p class="en2">${esc(P.k)}<span>${esc(P.d)}</span></p></div></div>`;
