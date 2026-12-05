@@ -7,7 +7,7 @@ h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",s
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 /* トップ：絵がそのまま目次 */
-.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=4) center/cover}
+.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=5) center/cover}
 .stage img{display:block;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;transform:translate(-50%,-50%);width:max(60px,11.4cqw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fbf7ee;
  background:radial-gradient(circle,rgb(28 24 20/.72) 0 52%,rgb(28 24 20/.45) 70%,color-mix(in srgb,var(--c) 35%,transparent) 100%);border:1.5px solid color-mix(in srgb,var(--c) 75%,#fff);
@@ -66,7 +66,8 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
  .tag small,.tag i,.tag em{display:none}.ttl .sub{display:none}
  .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:20px 16px 0}
  .menu a{display:flex;align-items:baseline;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
- .menu b{font:700 22px/1 "Shippori Mincho",serif;color:var(--c)}
+ .menu b{font:700 22px/1 "Shippori Mincho",serif;color:var(--c);white-space:nowrap;flex:none}
+ .tag{width:52px}.tag b{font-size:17px}
  .menu small{font-size:12px;color:var(--mute)}
  .hero{grid-template-columns:minmax(0,1fr);justify-items:start}
  .list li{grid-template-columns:minmax(0,1fr);gap:2px}
