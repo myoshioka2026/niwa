@@ -6,24 +6,24 @@
 <title>庭 吉岡真宏</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Yuji+Boku&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <div class="stage" id="stage">
- <img src="assets/garden.jpg?v=19" alt="墨絵の日本庭園。松と灯籠、飛び石、太鼓橋のかかる池、富士山、縁側、巻物と硯、道具箱" width="1672" height="941">
+ <img src="assets/garden.jpg?v=20" alt="墨絵の日本庭園。松と灯籠、飛び石、太鼓橋のかかる池、富士山、縁側、巻物と硯、道具箱" width="1672" height="941">
 </div>
 <div class="intro"><a href="garden.html" class="fude">吉岡真宏</a><p>庭の札に触れると、それぞれの場所へ歩いていけます。</p></div>
 <nav class="menu" id="menu" aria-label="庭の各所"></nav>
 <footer>庭　吉岡真宏　最終手入れ 2026年12月5日</footer>
-<script src="data.js?v=19"></script>
-<script src="brush.js?v=19"></script>
+<script src="data.js?v=20"></script>
+<script src="brush.js?v=20"></script>
 <script>
 {
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=document.getElementById('stage');
 st.insertAdjacentHTML('beforeend',`<a class="ttl" href="garden.html" style="left:${SITE.pos[0]}%;top:${SITE.pos[1]}%" aria-label="GARDEN 自己紹介へ"><span class="em">${brushEnso('#3a3833',.6)}<b class="fude">${esc(SITE.title)}</b></span><span class="en">${esc(SITE.en)}</span><span class="dia"></span><span class="nm fude">${esc(SITE.name)}</span></a>`+
- ORDER.filter(p=>PAGES[p].pos).map(p=>{const P=PAGES[p];return `<a class="tag" href="${p}.html" style="left:${P.pos[0]}%;top:${P.pos[1]}%;--c:${P.c}" aria-label="${esc(P.en)} ${esc(P.k)}：${esc(P.d)}">${brushEnso('#3a3833',.55)}<b>${esc(P.en)}</b><i>${esc(P.k)}</i><span class="dia"></span></a>`}).join(''));
-document.getElementById('menu').innerHTML=ORDER.map(p=>`<a href="${p}.html" style="--c:${PAGES[p].c}"><b>${PAGES[p].en}</b><small>${PAGES[p].k}　${PAGES[p].d}</small></a>`).join('');
+ ORDER.filter(p=>PAGES[p].pos).map(p=>{const P=PAGES[p];return `<a class="tag" href="${p}.html" style="left:${P.pos[0]}%;top:${P.pos[1]}%;--c:${P.c}" aria-label="${esc(P.en)} ${esc(P.k)}：${esc(P.d)}">${brushEnso('#3a3833',.55)}<i${[...P.k].length>2?' class="l3"':''}>${esc(P.k)}</i><b>${esc(P.en)}</b><span class="dia"></span></a>`}).join(''));
+document.getElementById('menu').innerHTML=ORDER.map(p=>`<a href="${p}.html" style="--c:${PAGES[p].c}"><b>${PAGES[p].k}<em>${PAGES[p].en}</em></b><small>${PAGES[p].d}</small></a>`).join('');
 }
 </script>
 </body>
