@@ -7,7 +7,7 @@ h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",s
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 /* トップ：絵がそのまま目次 */
-.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=8) center/cover}
+.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=9) center/cover}
 .stage img{display:block;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;transform:translate(-50%,-50%);width:max(60px,11.4cqw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fbf7ee;
  background:radial-gradient(circle,rgb(28 24 20/.72) 0 52%,rgb(28 24 20/.45) 70%,color-mix(in srgb,var(--c) 35%,transparent) 100%);border:1.5px solid color-mix(in srgb,var(--c) 75%,#fff);
@@ -41,7 +41,7 @@ header.top nav a[aria-current]{color:var(--ink);background:var(--ac2)}
 .enso{position:relative;width:clamp(130px,18vw,190px);aspect-ratio:1;display:grid;place-items:center}
 .enso svg{position:absolute;inset:0;width:100%;height:100%}
 .enso b{font:700 clamp(48px,7vw,74px)/1 "Shippori Mincho",serif;position:relative}
-.hero h1{margin:0;font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:.12em}
+.hero h1{margin:0;font-size:clamp(26px,min(7.5vw,4.6vw + 12px),56px);line-height:1.1;letter-spacing:.1em;overflow-wrap:anywhere}
 .hero .en{font:700 18px "Shippori Mincho",serif;letter-spacing:.2em;color:var(--ac);margin:0 0 6px}
 .hero p.d{margin:10px 0 0;color:var(--mute)}
 .wash{position:absolute;inset:auto -10% -40% 30%;height:120%;background:radial-gradient(closest-side,var(--ac2),transparent);opacity:.7;z-index:-1}
