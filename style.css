@@ -7,7 +7,7 @@ h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",s
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 /* トップ：絵がそのまま目次 */
-.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=21) center/cover}
+.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=22) center/cover}
 .stage img{display:block;width:100%;height:100%;object-fit:cover}
 .menu{display:none}
 .intro{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px);text-align:center;color:var(--mute)}
@@ -103,3 +103,9 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .more{margin:12px 0 0;text-align:right}
 .more a{color:var(--ac);text-underline-offset:3px;font-size:14.5px}
 .motto{display:block;max-width:min(520px,90%);height:auto;margin:14px 0 0;mix-blend-mode:multiply}
+.story{display:grid;grid-template-columns:minmax(0,1fr);padding:22px 0 24px;border-top:1px solid var(--line);max-width:46em}
+.story:last-child{border-bottom:1px solid var(--line)}
+.story h3{margin:0 0 8px;font-size:22px;line-height:1.4}
+.story p{margin:0 0 8px}
+.note{justify-self:start;margin-top:6px;font-size:14px;border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:6px 14px;text-decoration:none}
+.note.soon{border-style:dashed;opacity:.75}
