@@ -143,3 +143,10 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .tag::after{content:attr(data-d);position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:500 max(11px,1cqw)/1.4 "Zen Kaku Gothic New",sans-serif;color:#3a3833;background:#faf7f0e6;border-radius:999px;padding:3px 10px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
 .tag:hover::after,.tag:focus-visible::after{opacity:1;transform:translate(-50%,2px)}
 @media (max-width:720px){.tag::after{display:none}}
+
+.stage{aspect-ratio:1648/928;isolation:isolate}.stage img{object-fit:contain}.stage .fx{z-index:1}.stage .tag,.stage .ttl{z-index:2}.stage .glow{inset:auto;mix-blend-mode:screen;width:6%;background:radial-gradient(#ffce7638,transparent 68%)}.stage .dim{inset:auto}.stage .tag{width:max(48px,9cqw)}.stage .ttl .nm{font-size:3.5cqw}@media(max-width:720px){.stage .tag{width:max(38px,9cqw)}.stage .tag i{font-size:clamp(11px,3cqw,18px)}.stage .tag i.l3{font-size:clamp(9px,2.3cqw,14px)}}
+
+.season-controls{text-align:center;padding:14px}.season-controls a{display:inline-block;border:1px solid #b9ad96;padding:3px 12px;border-radius:4px;text-decoration:none}.stage .glow{background:radial-gradient(#ffda7bb0,transparent 68%)}
+
+/* All four images and effects share the exact spring canvas ratio. */
+.stage{aspect-ratio:1671/941;max-width:1671px}.stage img{object-fit:fill}
