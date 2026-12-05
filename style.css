@@ -7,7 +7,7 @@ h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",s
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 /* トップ：絵がそのまま目次 */
-.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=11) center/cover}
+.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=12) center/cover}
 .stage img{display:block;width:100%;height:100%;object-fit:cover}
 .menu{display:none}
 .intro{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px);text-align:center;color:var(--mute)}
@@ -18,7 +18,7 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .tag::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 45% 42%,rgb(247 242 231/.9) 0 38%,rgb(247 242 231/.72) 55%,color-mix(in srgb,var(--c) 45%,transparent) 74%,transparent 78%);z-index:-1}
 .tag::after{content:"";position:absolute;left:58%;top:58%;width:34%;aspect-ratio:1;border-radius:46% 54% 50% 50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 85%,transparent) 0 40%,color-mix(in srgb,var(--c) 30%,transparent) 70%,transparent 72%);z-index:-1;opacity:.75}
 .tag .bz,.ttl .bz{position:absolute;inset:0;width:100%;height:100%}
-.tag b{position:relative;font:700 max(9px,1.12cqw)/1 "Shippori Mincho",serif;letter-spacing:.05em}
+.tag b{position:relative;font:700 max(9px,1.05cqw)/1 "Shippori Mincho",serif;letter-spacing:.03em}
 .tag i{position:relative;font-style:normal;font-size:max(13px,1.9cqw);line-height:1;margin-top:.5cqw;color:var(--c)}
 .tag small{position:relative;font-size:max(8px,.72cqw);line-height:1.35;margin-top:.45cqw;padding:0 1.6cqw;color:#3a3833}
 .tag:hover,.tag:focus-visible{transform:translate(-50%,-50%) scale(1.08);outline:none}
@@ -40,7 +40,7 @@ header.top nav a{flex:none;text-decoration:none;padding:8px 10px;text-align:cent
 header.top nav a small{display:block;font-size:11px;letter-spacing:0;margin-top:4px;font-weight:500}
 header.top nav a:hover{background:var(--paper2);color:var(--ink)}
 header.top nav a[aria-current]{color:var(--ink);background:var(--ac2)}
-.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(28px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1080px;margin:0 auto}
+.hero{position:relative;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(28px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1080px;margin:0 auto}
 .enso{position:relative;width:clamp(130px,18vw,190px);aspect-ratio:1;display:grid;place-items:center}
 .enso svg{position:absolute;inset:0;width:100%;height:100%}
 .enso b{font-size:clamp(52px,7.5vw,82px);line-height:1;position:relative}
