@@ -6,7 +6,7 @@ const SITE={title:'庭',en:'GARDEN',name:'吉岡真宏',pos:[48.6,31],
 // 各ページ：en=英語（主）k=日本語（補助）d=説明 c=色 pos=トップの絵の上の札の位置（左から%、上から%）
 const PAGES={
  garden:{en:'GARDEN',k:'庭',d:'自己紹介',c:'#3f4a3a',c2:'#e7e8dc'},
- root:{pos:[9.4,62.7],en:'TRACKS',k:'轍',d:'経歴の深掘り',c:'#7a5536',c2:'#efe1d2'},
+ root:{pos:[27,74],en:'TRACKS',k:'轍',d:'経歴の深掘り',c:'#7a5536',c2:'#efe1d2'},
  tools:{pos:[92.1,77],en:'TOOL',k:'道具箱',d:'つくったもの',c:'#b0742c',c2:'#f4e4cc'},
  verses:{pos:[45.5,80.8],en:'VERSES',k:'詠',d:'自作の短歌',c:'#2f5d73',c2:'#dce8ee'},
  readings:{pos:[27.4,42],en:'READINGS',k:'鑑',d:'好きな短歌の解説',c:'#8a3d5a',c2:'#f3dfe6'},
