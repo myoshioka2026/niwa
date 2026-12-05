@@ -1,6 +1,6 @@
 // ここを書き換えるとサイトの中身が変わります
 // トップの題字
-const SITE={title:'庭',en:'GARDEN',sub:'ここは、わたしの活動の庭',pos:[49,19]};
+const SITE={title:'庭',en:'GARDEN',name:'吉岡真宏',sub:'ここは、わたしの活動の庭',pos:[49,24]};
 // 各ページ：k=名前 en=英語 d=説明 c=色 pos=トップの絵の上の札の位置（左から%、上から%）
 const PAGES={
  rings:{pos:[15,22],k:'年輪',en:'RINGS',d:'過去の活動履歴',c:'#9a7432',c2:'#f1e5c8'},
