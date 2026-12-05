@@ -7,9 +7,9 @@ h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",s
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 /* トップ：絵がそのまま目次 */
-.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=3) center/cover}
+.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=4) center/cover}
 .stage img{display:block;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;transform:translate(-50%,-50%);width:max(60px,10.6cqw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fbf7ee;
+.tag{position:absolute;transform:translate(-50%,-50%);width:max(60px,11.4cqw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fbf7ee;
  background:radial-gradient(circle,rgb(28 24 20/.72) 0 52%,rgb(28 24 20/.45) 70%,color-mix(in srgb,var(--c) 35%,transparent) 100%);border:1.5px solid color-mix(in srgb,var(--c) 75%,#fff);
  box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 1.8cqw .3cqw color-mix(in srgb,var(--c) 55%,transparent);transition:transform .25s,box-shadow .25s}
 .tag b{font:700 max(20px,2.6cqw)/1 "Shippori Mincho",serif;letter-spacing:.04em;text-shadow:0 0 6px rgb(0 0 0/.5)}
@@ -17,8 +17,9 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .tag small{font-size:max(8px,.74cqw);line-height:1.35;margin-top:.5cqw;padding:0 .9cqw;opacity:.92}
 .tag em{font-style:normal;font-size:max(10px,1cqw);line-height:1;margin-top:.25cqw;opacity:.8}
 .tag:hover,.tag:focus-visible{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 35%,transparent),0 0 2.8cqw .8cqw color-mix(in srgb,var(--c) 70%,transparent);outline:none}
-.ttl{position:absolute;transform:translate(-50%,-50%);width:22cqw;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.ttl svg{position:absolute;inset:6% 14%;width:72%;height:auto}
+.ttl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ttl .em{position:relative;width:12.5cqw;aspect-ratio:1;display:grid;place-items:center}
+.ttl svg{position:absolute;inset:0;width:100%;height:100%}
 .ttl h1{margin:0;font:700 7.4cqw/1 "Shippori Mincho",serif;color:#1e1d1a;text-shadow:0 0 1.4cqw rgb(246 240 228/.9)}
 .ttl .en{margin:.6cqw 0 0;font:500 1.6cqw/1 "Shippori Mincho",serif;letter-spacing:.32em;color:#2a2925}
 .ttl .sub{margin:1cqw 0 0;font-size:max(10px,.95cqw);color:#3b3a35;white-space:nowrap;background:rgb(246 240 228/.6);padding:.1cqw .8cqw;border-radius:99px}
@@ -73,7 +74,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
  header.top .home small{display:none}
  header.top nav a{padding:10px 7px}
 }
-@media(prefers-reduced-motion:reduce){.tag{position:absolute;transform:translate(-50%,-50%);width:max(60px,10.6cqw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fbf7ee;
+@media(prefers-reduced-motion:reduce){.tag{position:absolute;transform:translate(-50%,-50%);width:max(60px,11.4cqw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fbf7ee;
  background:radial-gradient(circle,rgb(28 24 20/.72) 0 52%,rgb(28 24 20/.45) 70%,color-mix(in srgb,var(--c) 35%,transparent) 100%);border:1.5px solid color-mix(in srgb,var(--c) 75%,#fff);
  box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 1.8cqw .3cqw color-mix(in srgb,var(--c) 55%,transparent);transition:transform .25s,box-shadow .25s}
 .tag b{font:700 max(20px,2.6cqw)/1 "Shippori Mincho",serif;letter-spacing:.04em;text-shadow:0 0 6px rgb(0 0 0/.5)}
@@ -81,8 +82,9 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .tag small{font-size:max(8px,.74cqw);line-height:1.35;margin-top:.5cqw;padding:0 .9cqw;opacity:.92}
 .tag em{font-style:normal;font-size:max(10px,1cqw);line-height:1;margin-top:.25cqw;opacity:.8}
 .tag:hover,.tag:focus-visible{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 35%,transparent),0 0 2.8cqw .8cqw color-mix(in srgb,var(--c) 70%,transparent);outline:none}
-.ttl{position:absolute;transform:translate(-50%,-50%);width:22cqw;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.ttl svg{position:absolute;inset:6% 14%;width:72%;height:auto}
+.ttl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ttl .em{position:relative;width:12.5cqw;aspect-ratio:1;display:grid;place-items:center}
+.ttl svg{position:absolute;inset:0;width:100%;height:100%}
 .ttl h1{margin:0;font:700 7.4cqw/1 "Shippori Mincho",serif;color:#1e1d1a;text-shadow:0 0 1.4cqw rgb(246 240 228/.9)}
 .ttl .en{margin:.6cqw 0 0;font:500 1.6cqw/1 "Shippori Mincho",serif;letter-spacing:.32em;color:#2a2925}
 .ttl .sub{margin:1cqw 0 0;font-size:max(10px,.95cqw);color:#3b3a35;white-space:nowrap;background:rgb(246 240 228/.6);padding:.1cqw .8cqw;border-radius:99px}
