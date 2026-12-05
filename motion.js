@@ -1,45 +1,97 @@
-// トップの絵を静かに動かす：桜の花びら・池のきらめき・灯籠のゆらぎ・流れる霞
+// トップの絵を動かす：池の鯉・波紋・きらめき・桜の花びら・灯籠のゆらぎ・流れる霞
 // 動きを減らす設定の端末では何もしない。画面外やタブが隠れているときは止める。
+// 位置はすべて絵の幅・高さに対する割合。
 (()=>{
 const st=document.getElementById('stage');if(!st)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const img=st.querySelector('img');
-// 灯籠の灯りと霞（CSSで動かす）
-img.insertAdjacentHTML('afterend','<div class="fx mist"></div><div class="fx glow g1"></div><div class="fx glow g2"></div><canvas class="fx" aria-hidden="true"></canvas>');
-const cv=st.querySelector('canvas.fx'),cx=cv.getContext('2d');
+img.insertAdjacentHTML('afterend','<canvas class="fx" aria-hidden="true"></canvas><div class="fx mist m1"></div><div class="fx mist m2"></div><div class="fx glow g1"></div><div class="fx glow g2"></div><canvas class="fx top" aria-hidden="true"></canvas>');
+const [cv,cv2]=st.querySelectorAll('canvas.fx'),cx=cv.getContext('2d'),cx2=cv2.getContext('2d');
 let W=0,H=0,D=1;
-const fit=()=>{D=Math.min(devicePixelRatio||1,2);W=st.clientWidth;H=st.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)};
+const fit=()=>{D=Math.min(devicePixelRatio||1,2);W=st.clientWidth;H=st.clientHeight;for(const [c,x] of [[cv,cx],[cv2,cx2]]){c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}};
 fit();new ResizeObserver(fit).observe(st);
 const small=()=>W<720;
 const R=(a,b)=>a+Math.random()*(b-a);
-// 花びらは二本の桜から
+// 池（楕円）。u,v は池の中の位置（-1〜1）
+const P={x:.548,y:.648,rx:.175,ry:.052};
+const sx=u=>(P.x+u*P.rx)*W,sy=v=>(P.y+v*P.ry)*H;
+const inPond=()=>{const r=Math.sqrt(Math.random())*.9,t=R(0,6.3);return[Math.cos(t)*r,Math.sin(t)*r]};
+// 鯉
+const PAL=[['#f4efe6','#e0602a'],['#f6f1e8','#c8322a'],['#f0a040','#f7e6c8'],['#f4efe6','#2b2a28']];
+const koi=Array.from({length:4},(_,i)=>{const [u,v]=inPond();return{u,v,h:R(0,6.3),sp:R(.05,.09),turn:0,ph:R(0,6.3),len:R(.026,.034),c:PAL[i%PAL.length],seed:R(0,9)}});
+const drawKoi=(k,t)=>{
+ const L=k.len*W,x=sx(k.u),y=sy(k.v);
+ const dx=Math.cos(k.h)*P.rx*W,dy=Math.sin(k.h)*P.ry*H,ang=Math.atan2(dy,dx);
+ // 奥に行くほど少し小さく、上から斜めに見ているので縦につぶす
+ const sc=.8+.25*(k.v+1)/2,wag=Math.sin(t*6+k.ph)*.35;
+ cx.save();cx.translate(x,y);cx.scale(1,.62);cx.rotate(ang);cx.scale(sc,sc);
+ cx.globalAlpha=.8;
+ // 水の中の影
+ cx.save();cx.translate(L*.05,L*.12);cx.fillStyle='rgba(30,35,40,.18)';cx.beginPath();cx.ellipse(0,0,L*.5,L*.15,0,0,6.29);cx.fill();cx.restore();
+ // 尾びれ
+ cx.save();cx.translate(-L*.42,0);cx.rotate(wag);cx.fillStyle=k.c[0];cx.globalAlpha=.55;
+ cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(-L*.2,-L*.2,-L*.34,-L*.16);cx.quadraticCurveTo(-L*.22,0,-L*.34,L*.16);cx.quadraticCurveTo(-L*.2,L*.2,0,0);cx.fill();cx.restore();
+ // 胸びれ
+ cx.globalAlpha=.5;cx.fillStyle=k.c[0];
+ for(const s of[-1,1]){cx.beginPath();cx.ellipse(L*.18,s*L*.13,L*.09,L*.04,s*(.7+wag*.4),0,6.29);cx.fill()}
+ // 胴（尾に向かって少ししなる）
+ cx.globalAlpha=.72;const bend=wag*.12*L;
+ const body=new Path2D();body.moveTo(L*.5,0);body.bezierCurveTo(L*.48,-L*.15,L*.1,-L*.16,-L*.15,-L*.1+bend*.4);body.quadraticCurveTo(-L*.38,-L*.04+bend,-L*.44,bend);body.quadraticCurveTo(-L*.38,L*.04+bend,-L*.15,L*.1+bend*.4);body.bezierCurveTo(L*.1,L*.16,L*.48,L*.15,L*.5,0);
+ cx.fillStyle=k.c[0];cx.fill(body);
+ cx.save();cx.clip(body);cx.fillStyle=k.c[1];cx.globalAlpha=.9;
+ const r=n=>Math.sin(k.seed*(n+1)*3.7);
+ cx.beginPath();cx.ellipse(L*(.25+r(1)*.08),L*r(2)*.05,L*.13,L*.09,r(3),0,6.29);cx.fill();
+ cx.beginPath();cx.ellipse(L*(-.05+r(4)*.08),L*r(5)*.06,L*.12,L*.08,r(6),0,6.29);cx.fill();
+ cx.restore();
+ // 墨の輪郭
+ cx.globalAlpha=.18;cx.strokeStyle='#3a3833';cx.lineWidth=Math.max(.6,L*.025);cx.stroke(body);
+ cx.restore();cx.globalAlpha=1;
+};
+const moveKoi=(k,dt)=>{
+ k.turn+=R(-1,1)*dt*1.2;k.turn*=.98;k.h+=k.turn*dt;
+ const d=Math.hypot(k.u,k.v);
+ if(d>.72){const toC=Math.atan2(-k.v,-k.u);let df=((toC-k.h+Math.PI*3)%(Math.PI*2))-Math.PI;k.h+=df*dt*(d-.72)*6}
+ k.u+=Math.cos(k.h)*k.sp*dt;k.v+=Math.sin(k.h)*k.sp*dt*1.4;
+ if(Math.random()<dt*.04)rip.push({u:k.u+Math.cos(k.h)*.08,v:k.v+Math.sin(k.h)*.08,t:0,T:R(3,4.5)});
+};
+// 波紋
+const rip=[];
+// きらめき
+const glint=()=>{const [u,v]=inPond();return{u:u*1.05,v,l:R(.006,.022),t:0,T:R(1.6,3.6),vx:R(-.02,.02)}};
+const NG=()=>small()?10:22;
+let gs=Array.from({length:NG()},()=>{const g=glint();g.t=R(0,g.T);return g});
+// 花びら
 const trees=[[.70,1.0,.0,.16],[.67,.88,.33,.50]];
-const petal=(born)=>{const t=trees[Math.random()<.55?0:1];return{x:R(t[0],t[1]),y:born?R(t[2],.8):R(t[2],t[3]),s:R(.0042,.0075),vy:R(.028,.05),vx:R(-.022,-.006),ph:R(0,6.3),sw:R(.6,1.4),rot:R(0,6.3),vr:R(-1.5,1.5),land:R(.62,.97),a:born?R(.3,1):0,fade:0}};
+const petal=born=>{const t=trees[Math.random()<.55?0:1];return{x:R(t[0],t[1]),y:born?R(t[2],.8):R(t[2],t[3]),s:R(.0042,.0075),vy:R(.028,.05),vx:R(-.022,-.006),ph:R(0,6.3),sw:R(.6,1.4),rot:R(0,6.3),vr:R(-1.5,1.5),land:R(.62,.97),a:born?R(.3,1):0,fade:0}};
 const N=()=>small()?7:16;
 let ps=Array.from({length:N()},()=>petal(true));
-// 池のきらめき
-const pond=[.545,.645,.19,.06];
-const glint=()=>{const r=Math.sqrt(Math.random()),th=R(0,6.3);return{x:pond[0]+Math.cos(th)*pond[2]*r,y:pond[1]+Math.sin(th)*pond[3]*r,l:R(.008,.026),t:0,T:R(1.8,4),vx:R(-.002,.002)}};
-let gs=Array.from({length:small()?6:12},()=>{const g=glint();g.t=R(0,g.T);return g});
-let last=0,run=true,vis=true;
+let last=0,run=true,vis=true,T=0;
 const frame=now=>{
  if(!run)return;
- const dt=Math.min((now-last)/1000||0,.05);last=now;
- cx.clearRect(0,0,W,H);
- // きらめき
+ const dt=Math.min((now-last)/1000||0,.05);last=now;T+=dt;
+ cx.clearRect(0,0,W,H);cx2.clearRect(0,0,W,H);
+ // 池：鯉 → 波紋 → きらめき
+ cx.save();cx.beginPath();cx.ellipse(P.x*W,P.y*H,P.rx*W*1.08,P.ry*H*1.25,0,0,6.29);cx.clip();
+ cx.filter='blur(.6px)';for(const k of koi){moveKoi(k,dt);drawKoi(k,T)}cx.filter='none';
+ for(let i=rip.length-1;i>=0;i--){const r=rip[i];r.t+=dt;if(r.t>r.T){rip.splice(i,1);continue}
+  const q=r.t/r.T;cx.strokeStyle=`rgba(255,253,245,${(1-q)*.55})`;cx.lineWidth=Math.max(1,W*.0012);
+  for(const m of[1,.6]){cx.beginPath();cx.ellipse(sx(r.u),sy(r.v),q*m*.035*W,q*m*.035*W*.3,0,0,6.29);cx.stroke()}}
+ if(Math.random()<dt*.25){const [u,v]=inPond();rip.push({u,v,t:0,T:R(3,4.5)})}
  cx.lineCap='round';
- for(const g of gs){g.t+=dt;g.x+=g.vx*dt;if(g.t>g.T)Object.assign(g,glint());
-  const a=Math.sin(Math.PI*g.t/g.T)*.55;cx.strokeStyle=`rgba(255,253,245,${a})`;cx.lineWidth=Math.max(1,W*.0011);
-  cx.beginPath();cx.moveTo((g.x-g.l/2)*W,g.y*H);cx.lineTo((g.x+g.l/2)*W,g.y*H);cx.stroke()}
- // 花びら
+ while(gs.length<NG())gs.push(glint());
+ for(const g of gs){g.t+=dt;g.u+=g.vx*dt;if(g.t>g.T)Object.assign(g,glint());
+  const a=Math.sin(Math.PI*g.t/g.T)*.65;cx.strokeStyle=`rgba(255,253,245,${a})`;cx.lineWidth=Math.max(1,W*.0011);
+  const x=sx(g.u),y=sy(g.v)+Math.sin(T*1.5+g.u*9)*H*.002;cx.beginPath();cx.moveTo(x-g.l*W/2,y);cx.lineTo(x+g.l*W/2,y);cx.stroke()}
+ cx.restore();
+ // 花びら（灯りや霞より手前）
  while(ps.length<N())ps.push(petal(false));
  for(let i=ps.length-1;i>=0;i--){const p=ps[i];
   if(p.y<p.land){p.ph+=dt*p.sw;p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(p.ph)*.012)*dt;p.rot+=p.vr*dt;p.a=Math.min(1,p.a+dt*.8)}
   else{p.fade+=dt;p.a=Math.max(0,1-p.fade/2.5);p.x+=p.vx*.15*dt}
-  if(p.a<=0&&p.fade>0||p.x<-.05){ps.splice(i,1);if(ps.length<N())ps.push(petal(false));continue}
-  const s=p.s*W;cx.save();cx.translate(p.x*W,p.y*H);cx.rotate(p.rot);cx.scale(1,.55+.45*Math.abs(Math.sin(p.ph)));
-  cx.fillStyle=`rgba(246,183,198,${p.a*.92})`;cx.beginPath();cx.ellipse(0,0,s,s*.62,0,0,6.29);cx.fill();
-  cx.fillStyle=`rgba(255,228,234,${p.a*.7})`;cx.beginPath();cx.ellipse(-s*.25,-s*.12,s*.45,s*.25,0,0,6.29);cx.fill();cx.restore()}
+  if(p.a<=0&&p.fade>0||p.x<-.05){ps.splice(i,1);continue}
+  const s=p.s*W;cx2.save();cx2.translate(p.x*W,p.y*H);cx2.rotate(p.rot);cx2.scale(1,.55+.45*Math.abs(Math.sin(p.ph)));
+  cx2.fillStyle=`rgba(246,183,198,${p.a*.92})`;cx2.beginPath();cx2.ellipse(0,0,s,s*.62,0,0,6.29);cx2.fill();
+  cx2.fillStyle=`rgba(255,228,234,${p.a*.7})`;cx2.beginPath();cx2.ellipse(-s*.25,-s*.12,s*.45,s*.25,0,0,6.29);cx2.fill();cx2.restore()}
  requestAnimationFrame(frame)};
 const set=()=>{const on=vis&&!document.hidden;if(on&&!run){run=true;last=performance.now();requestAnimationFrame(frame)}else if(!on)run=false;st.classList.toggle('still',!on)};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;set()}).observe(st);

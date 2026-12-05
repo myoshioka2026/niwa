@@ -129,10 +129,14 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 /* トップの動き（motion.js） */
 .stage .fx{position:absolute;inset:0;pointer-events:none}
 .stage canvas.fx{width:100%;height:100%}
-.mist{background:radial-gradient(38% 9% at 30% 34%,#fffdf8b0,#fff0 70%),radial-gradient(30% 7% at 72% 40%,#fffdf899,#fff0 70%);opacity:.7;animation:mist 46s ease-in-out infinite alternate}
-@keyframes mist{from{transform:translateX(-5%)}to{transform:translateX(6%)}}
-.glow{inset:auto;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#ffd98aa0,#ffc56a40 40%,#ffc56a00 70%);mix-blend-mode:screen;animation:flick 3.2s infinite}
-.g1{left:20%;top:38.5%}.g2{left:86.5%;top:32.5%;width:7%;animation-duration:4.1s;animation-delay:-1.3s}
-@keyframes flick{0%,100%{opacity:.75}18%{opacity:.95}22%{opacity:.7}47%{opacity:1}52%{opacity:.8}76%{opacity:.92}}
+.mist{opacity:.9}
+.m1{background:radial-gradient(40% 10% at 30% 33%,#fffdf8d0,#fff0 70%),radial-gradient(26% 7% at 62% 27%,#fffdf8a0,#fff0 70%);animation:mist 34s ease-in-out infinite alternate}
+.m2{background:radial-gradient(32% 8% at 70% 41%,#fffdf8b8,#fff0 70%),radial-gradient(30% 6% at 12% 45%,#fffdf890,#fff0 70%);animation:mist 27s ease-in-out -9s infinite alternate-reverse}
+@keyframes mist{0%{transform:translateX(-9%);opacity:.55}50%{opacity:1}100%{transform:translateX(10%);opacity:.6}}
+.glow{inset:auto;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#ffd98ad0,#ffc56a60 35%,#ffc56a00 70%);mix-blend-mode:screen;animation:flick 2.8s infinite}
+.g1{left:20%;top:38.5%}.g2{left:86.5%;top:32.5%;width:10%;animation-duration:3.7s;animation-delay:-1.3s}
+@keyframes flick{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}20%{opacity:.55}45%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}50%{opacity:.7}72%{opacity:.95;transform:translate(-50%,-50%) scale(1.07)}80%{opacity:.65}}
 .stage.still .fx{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.stage .fx{display:none}}
+.work.wide{grid-template-columns:minmax(0,1fr)}
+.work.wide .shot{width:100%;justify-self:start;aspect-ratio:1000/705;max-width:720px;border-radius:10px}
