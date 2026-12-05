@@ -6,24 +6,35 @@
 <title>庭 吉岡真宏</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Yuji+Boku&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 <div class="stage" id="stage">
- <img src="assets/garden.jpg?v=27" alt="墨絵の日本庭園。松と灯籠、飛び石、太鼓橋のかかる池、富士山、縁側、巻物と硯、道具箱" width="1672" height="941">
+ <img id="bg" alt="" width="1672" height="941" sizes="(max-width:1672px) 100vw, 1672px">
+ <script>
+ // 季節は日本時間の月で決める（春3-5 夏6-8 秋9-11 冬12-2）。?season=winter などで確認できる
+ {const q=new URLSearchParams(location.search).get('season'),m=+new Intl.DateTimeFormat('en',{timeZone:'Asia/Tokyo',month:'numeric'}).format(new Date());
+ const S=window.NIWA_SEASON=['spring','summer','autumn','winter'].includes(q)?q:m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter';
+ const J={spring:'春',summer:'夏',autumn:'秋',winter:'冬'}[S],V='28',b=document.getElementById('bg'),st=document.getElementById('stage');
+ st.dataset.season=S;st.style.backgroundImage=`url(assets/garden-${S}-sm.jpg?v=${V})`;
+ b.srcset=`assets/garden-${S}-sm.jpg?v=${V} 1000w, assets/garden-${S}.jpg?v=${V} 1672w`;b.src=`assets/garden-${S}.jpg?v=${V}`;
+ b.alt=`墨絵の日本庭園（${J}）。松と灯籠、飛び石、太鼓橋のかかる池、富士山、縁側、巻物と硯、道具箱`;window.NIWA_SEASON_JA=J}
+ </script>
+ <noscript><img src="assets/garden-spring.jpg" alt="墨絵の日本庭園。松と灯籠、飛び石、太鼓橋のかかる池、富士山、縁側、巻物と硯、道具箱" width="1672" height="941"></noscript>
 </div>
 <div class="intro"><a href="garden.html" class="fude">吉岡真宏</a><p>庭の札に触れると、それぞれの場所へ歩いていけます。</p></div>
 <nav class="menu" id="menu" aria-label="庭の各所"></nav>
-<footer>庭　吉岡真宏　最終手入れ 2026年12月5日</footer>
-<script src="data.js?v=27"></script>
-<script src="brush.js?v=27"></script>
-<script src="motion.js?v=27" defer></script>
+<footer>庭　吉岡真宏　<span id="season-note"></span>最終手入れ 2026年12月5日</footer>
+<script src="data.js?v=28"></script>
+<script src="brush.js?v=28"></script>
+<script src="motion.js?v=28" defer></script>
 <script>
 {
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=document.getElementById('stage');
 st.insertAdjacentHTML('beforeend',`<a class="ttl" href="garden.html" style="left:${SITE.pos[0]}%;top:${SITE.pos[1]}%" aria-label="GARDEN 自己紹介へ"><span class="em">${brushEnso('#3a3833',.6)}<b class="fude">${esc(SITE.title)}</b></span><span class="en">${esc(SITE.en)}</span><span class="dia"></span><span class="nm fude">${esc(SITE.name)}</span></a>`+
- ORDER.filter(p=>PAGES[p].pos).map(p=>{const P=PAGES[p];return `<a class="tag" href="${p}.html" style="left:${P.pos[0]}%;top:${P.pos[1]}%;--c:${P.c}" aria-label="${esc(P.en)} ${esc(P.k)}：${esc(P.d)}">${brushEnso('#3a3833',.55)}<i${[...P.k].length>2?' class="l3"':''}>${esc(P.k)}</i><b>${esc(P.en)}</b><span class="dia"></span></a>`}).join(''));
+ ORDER.filter(p=>PAGES[p].pos).map(p=>{const P=PAGES[p];return `<a class="tag" data-d="${esc(P.d)}" href="${p}.html" style="left:${P.pos[0]}%;top:${P.pos[1]}%;--c:${P.c}" aria-label="${esc(P.en)} ${esc(P.k)}：${esc(P.d)}">${brushEnso('#3a3833',.55)}<i${[...P.k].length>2?' class="l3"':''}>${esc(P.k)}</i><b>${esc(P.en)}</b><span class="dia"></span></a>`}).join(''));
+document.getElementById('season-note').textContent=`いまの庭は${window.NIWA_SEASON_JA||'春'}　`;
 document.getElementById('menu').innerHTML=ORDER.map(p=>`<a href="${p}.html" style="--c:${PAGES[p].c}"><b>${PAGES[p].k}<em>${PAGES[p].en}</em></b><small>${PAGES[p].d}</small></a>`).join('');
 }
 </script>

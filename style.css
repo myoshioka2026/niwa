@@ -7,7 +7,7 @@ h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",s
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 /* トップ：絵がそのまま目次 */
-.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 url(assets/garden-sm.jpg?v=27) center/cover}
+.stage{position:relative;container-type:inline-size;overflow:hidden;max-width:1672px;margin:0 auto;aspect-ratio:1672/941;background:#e9e4d8 center/cover no-repeat}
 .stage img{display:block;width:100%;height:100%;object-fit:cover}
 .menu{display:none}
 .intro{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px);text-align:center;color:var(--mute)}
@@ -130,10 +130,16 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .stage .fx{position:absolute;inset:0;pointer-events:none}
 .stage canvas.fx{width:100%;height:100%}
 .glow{inset:auto;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#ffc76a,#ffd99070 30%,#ffe0a000 68%);mix-blend-mode:multiply}
-.g1{left:20%;top:40.5%}.g2{left:86.5%;top:33%;width:12%}
+.g1{left:20%;top:40.5%}.g2{left:86.2%;top:32.5%;width:12%}
 .dim{inset:auto;transform:translate(-50%,-50%);border-radius:40%;background:radial-gradient(#5a3a1e,#5a3a1e00 70%);mix-blend-mode:multiply;opacity:0}
-.d1{left:20%;top:40.5%;width:4%;aspect-ratio:1}.d2{left:86.5%;top:33%;width:3.6%;aspect-ratio:.8}
+.d1{left:20%;top:40.5%;width:4%;aspect-ratio:1}.d2{left:86.2%;top:32.5%;width:3.6%;aspect-ratio:.8}
 .stage.still .fx{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.stage .fx{display:none}}
 .work.wide{grid-template-columns:minmax(0,1fr)}
 .work.wide .shot{width:100%;justify-self:start;aspect-ratio:1000/705;max-width:720px;border-radius:10px}
+/* 札にふれた場所だけが明るく見える（ほかは薄い紙をかけたように） */
+.veil{background:radial-gradient(circle at var(--vx,50%) var(--vy,50%),#f5f1e800 0 7cqw,#f5f1e880 19cqw);opacity:0;transition:opacity .5s}
+.stage.look .veil{opacity:1}
+.tag::after{content:attr(data-d);position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:500 max(11px,1cqw)/1.4 "Zen Kaku Gothic New",sans-serif;color:#3a3833;background:#faf7f0e6;border-radius:999px;padding:3px 10px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.tag:hover::after,.tag:focus-visible::after{opacity:1;transform:translate(-50%,2px)}
+@media (max-width:720px){.tag::after{display:none}}
