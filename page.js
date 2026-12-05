@@ -9,7 +9,7 @@ const years=a=>a.map(y=>`<section class="yr"><h3>${esc(y.y)}</h3><ul>${y.items.m
 const sec=s=>`<section class="sec"><h2>${esc(s.en)}<small>${esc(s.ja)}</small></h2>${s.rows?list(s.rows):s.years?years(s.years):`<p class="empty">${esc(s.empty)}</p>`}${s.more?`<p class="more"><a href="${s.more}.html">${PAGES[s.more].en} ${PAGES[s.more].k} でくわしく →</a></p>`:''}</section>`;
 const body=(C.lead?`<p class="lead">${esc(C.lead)}</p>`:'')+C.sections.map(sec).join('');
 const hero=id==='garden'
- ?`<div class="hero me"><div class="wash"></div><div><p class="en">${P.k}　${P.en}<small>${P.d}</small></p><h1 class="fude">${esc(SITE.name)}</h1></div></div>`
+ ?`<div class="hero me"><div class="wash"></div><div><p class="en">${P.k}　${P.en}<small>${P.d}</small></p><h1 class="fude">${esc(SITE.name)}</h1>${SITE.motto?`<img class="motto" src="${esc(SITE.motto)}" alt="${esc(SITE.mottoAlt||'座右の銘')}">`:''}</div></div>`
  :`<div class="hero"><div class="wash"></div><div class="enso">${brushEnso()}<b class="fude" style="color:${P.c}">${esc(P.k)}</b></div><div><h1>${esc(P.k)}</h1><p class="en2">${P.en}<span>${esc(P.d)}</span></p></div></div>`;
 const i=ORDER.indexOf(id),prev=ORDER[(i+ORDER.length-1)%ORDER.length],next=ORDER[(i+1)%ORDER.length];
 document.body.innerHTML=`<header class="top"><a class="home" href="index.html"><span class="fude">庭</span><small>吉岡真宏</small></a><nav aria-label="庭の各所">${nav}</nav></header>

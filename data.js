@@ -1,6 +1,8 @@
 // ここを書き換えるとサイトの中身が変わります
 // トップの題字と名前（name は筆文字で大きく出ます）
-const SITE={title:'庭',en:'GARDEN',name:'吉岡真宏',pos:[48.6,31]};
+const SITE={title:'庭',en:'GARDEN',name:'吉岡真宏',pos:[48.6,31],
+ // 座右の銘（習字の写真）。用意できたら assets/ に置いて、motto:'assets/motto.png' のように書く。null の間は表示しない
+ motto:null,mottoAlt:''};
 // 各ページ：en=英語（主）k=日本語（補助）d=説明 c=色 pos=トップの絵の上の札の位置（左から%、上から%）
 const PAGES={
  garden:{en:'GARDEN',k:'庭',d:'自己紹介',c:'#3f4a3a',c2:'#e7e8dc'},
@@ -25,9 +27,9 @@ const CONTENT={
    {en:'WORK',ja:'働く',t:'居酒屋 新時代 吉祥寺南口店'},
    {en:'MAKE',ja:'つくる',t:'パソコンでアプリを作っている'}]},
   {en:'HISTORY',ja:'経歴',more:'root',rows:[
-   {en:'〜2024',ja:'高校',t:'金沢大学附属高校。起業、エストニア研修、書初め展 特選'},
-   {en:'2025',ja:'大学',t:'東京大学経済学部に推薦で入学。伝統工芸品事業者の支援に参加'},
-   {en:'2026',ja:'いま',t:'Q短歌会に入り、アプリづくりを始める'}]},
+   {en:'〜2024',ja:'高校',t:'金沢大学附属高校。個人事業主ラピスチェーンとして起業'},
+   {en:'2025',ja:'大学',t:'東京大学経済学部に入学。合同会社心動の活動に参加'},
+   {en:'2026',ja:'いま',t:'東京大学Q短歌会に入り、ウェブアプリをつくり始める'}]},
   {en:'WORKS',ja:'成果物',more:'tools',rows:WORKS.map(w=>({...w,s:''}))}]},
  root:{sections:[
   {en:'HISTORY',ja:'経歴',years:[
