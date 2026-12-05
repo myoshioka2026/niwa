@@ -1,17 +1,16 @@
 // ここを書き換えるとサイトの中身が変わります
 // トップの題字と名前（name は筆文字で大きく出ます）
-const SITE={title:'庭',en:'GARDEN',name:'吉岡真宏',pos:[49,22]};
+const SITE={title:'庭',en:'GARDEN',name:'吉岡真宏',pos:[48.6,31]};
 // 各ページ：en=英語（主）k=日本語（補助）d=説明 c=色 pos=トップの絵の上の札の位置（左から%、上から%）
-// uta / yomu / tabi の名前は仮。決まったら en・k・d を書き換える
 const PAGES={
  garden:{en:'GARDEN',k:'庭',d:'自己紹介',c:'#3f4a3a',c2:'#e7e8dc'},
- root:{pos:[9.5,58],en:'ROOT',k:'根',d:'経歴の深掘り',c:'#7a5536',c2:'#efe1d2'},
- tools:{pos:[88,80],en:'TOOLS',k:'道具箱',d:'つくったもの',c:'#b0742c',c2:'#f4e4cc'},
- uta:{pos:[35,86],en:'TANKA',k:'歌',d:'自作の短歌',c:'#2f5d73',c2:'#dce8ee'},
- yomu:{pos:[68,36],en:'READING',k:'読む',d:'好きな短歌の解説',c:'#c25a7a',c2:'#f6dde5'},
- tabi:{pos:[56,51],en:'JOURNEY',k:'旅',d:'旅先の写真と考えたこと',c:'#5f8a2e',c2:'#e5efd2'},
- engawa:{pos:[91,49],en:'ENGAWA',k:'縁側',d:'人とのつながり',c:'#c06a26',c2:'#f6e2cf'}};
-const ORDER=['garden','root','tools','uta','yomu','tabi','engawa'];
+ root:{pos:[9.4,62.7],en:'ROOT',k:'根',d:'経歴の深掘り',c:'#7a5536',c2:'#efe1d2'},
+ tools:{pos:[92.1,77],en:'TOOL',k:'道具箱',d:'つくったもの',c:'#b0742c',c2:'#f4e4cc'},
+ verses:{pos:[45.5,80.8],en:'VERSES',k:'詠',d:'自作の短歌',c:'#2f5d73',c2:'#dce8ee'},
+ readings:{pos:[27.4,42],en:'READINGS',k:'鑑',d:'好きな短歌の解説',c:'#8a3d5a',c2:'#f3dfe6'},
+ journeys:{pos:[69.9,19.7],en:'JOURNEYS',k:'旅',d:'旅の写真と思索',c:'#3f6b4a',c2:'#e1ece2'},
+ engawa:{pos:[90.9,47.8],en:'ENGAWA',k:'縁側',d:'人とのつながり',c:'#c06a26',c2:'#f6e2cf'}};
+const ORDER=['garden','root','tools','verses','readings','journeys','engawa'];
 // 各ページの中身。sections の中は rows（一覧）/ years（年ごと）/ empty（準備中の一文）のどれか
 // rows の各行：en=左の英語ラベル ja=その日本語 t=見出し s=補足 link=リンク
 const WORKS=[
@@ -37,9 +36,9 @@ const CONTENT={
    {y:'〜2024',items:['金沢大学附属高校に入学','バスケットボール部、野球部に入部','個人事業主ラピスチェーンとして起業。高校生の探究活動を社会とマッチングする事業','VIVITA VISTA for youth のエストニア研修に参加','石川県書初め展 特選']}]},
   {en:'STORY',ja:'深掘り',empty:'それぞれの経験の背景や、そこで考えたことを、これから書き足していきます。'}]},
  tools:{sections:[{en:'WORKS',ja:'つくったもの',rows:WORKS}]},
- uta:{sections:[{en:'TANKA',ja:'自作の短歌',empty:'自作の短歌を、ここに並べていきます。'}]},
- yomu:{sections:[{en:'READING',ja:'好きな短歌',empty:'好きな短歌と、その読み解きを書いていきます。'}]},
- tabi:{sections:[{en:'JOURNEY',ja:'旅',empty:'旅先の写真と、そこで考えたことを残していきます。'}]},
+ verses:{sections:[{en:'VERSES',ja:'自作の短歌',empty:'自作の短歌を、ここに並べていきます。'}]},
+ readings:{sections:[{en:'READINGS',ja:'好きな短歌の解説',empty:'好きな短歌と、その読み解きを書いていきます。'}]},
+ journeys:{sections:[{en:'JOURNEYS',ja:'旅の写真と思索',empty:'旅先の写真と、そこで考えたことを残していきます。'}]},
  engawa:{sections:[{en:'TIES',ja:'つながり',rows:[
   {en:'TANKA',ja:'短歌',t:'東京大学Q短歌会',s:'短歌の仲間'},
   {en:'WORK',ja:'働く',t:'新時代 吉祥寺南口店',s:'バイト先'},
