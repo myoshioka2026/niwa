@@ -7,9 +7,9 @@ const PAGES={
  garden:{en:'GARDEN',k:'庭',d:'自己紹介',c:'#3f4a3a',c2:'#e7e8dc'},
  root:{pos:[9.5,58],en:'ROOT',k:'根',d:'経歴の深掘り',c:'#7a5536',c2:'#efe1d2'},
  tools:{pos:[88,80],en:'TOOLS',k:'道具箱',d:'つくったもの',c:'#b0742c',c2:'#f4e4cc'},
- uta:{pos:[35,86],en:'TANKA',k:'歌',d:'自作の短歌（仮の名前）',c:'#2f5d73',c2:'#dce8ee'},
- yomu:{pos:[68,36],en:'READING',k:'読む',d:'好きな短歌の解説（仮の名前）',c:'#c25a7a',c2:'#f6dde5'},
- tabi:{pos:[52,46],en:'JOURNEY',k:'旅',d:'旅先の写真と考えたこと（仮の名前）',c:'#5f8a2e',c2:'#e5efd2'},
+ uta:{pos:[35,86],en:'TANKA',k:'歌',d:'自作の短歌',c:'#2f5d73',c2:'#dce8ee'},
+ yomu:{pos:[68,36],en:'READING',k:'読む',d:'好きな短歌の解説',c:'#c25a7a',c2:'#f6dde5'},
+ tabi:{pos:[56,51],en:'JOURNEY',k:'旅',d:'旅先の写真と考えたこと',c:'#5f8a2e',c2:'#e5efd2'},
  engawa:{pos:[91,49],en:'ENGAWA',k:'縁側',d:'人とのつながり',c:'#c06a26',c2:'#f6e2cf'}};
 const ORDER=['garden','root','tools','uta','yomu','tabi','engawa'];
 // 各ページの中身。sections の中は rows（一覧）/ years（年ごと）/ empty（準備中の一文）のどれか
