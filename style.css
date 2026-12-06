@@ -150,3 +150,12 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 
 /* All four images and effects share the exact spring canvas ratio. */
 .stage{aspect-ratio:1671/941;max-width:1671px}.stage img{object-fit:fill}
+/* 詠 VERSES：1首ずつ、写真と歌と背景 */
+.poem{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.poem:last-child{border-bottom:1px solid var(--line)}
+.poem figure{margin:0;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(40,30,20,.12)}
+.poem figure img{display:block;width:100%;height:auto}
+.poem .tanka{margin:0;font:600 clamp(20px,2.4vw,27px)/1.9 "Shippori Mincho",serif;letter-spacing:.08em;color:var(--ink)}
+.poem .when{margin:14px 0 0;font:500 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:.12em;color:var(--ac)}
+.poem .pn{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media (max-width:720px){.poem{grid-template-columns:minmax(0,1fr)}.poem figure{width:min(320px,80%);justify-self:center}}
