@@ -14,7 +14,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(FX.explore&&matchMedia('(hover:hover)').matches){
  st.querySelector('img').insertAdjacentHTML('afterend','<div class="fx veil"></div>');
  const veil=st.querySelector('.veil');
- st.querySelectorAll('.tag,.ttl').forEach(a=>{
+ st.querySelectorAll('.tag,.ttl > a').forEach(a=>{
   const on=()=>{veil.style.setProperty('--vx',a.style.left);veil.style.setProperty('--vy',a.style.top);st.classList.add('look')};
   const off=()=>st.classList.remove('look');
   a.addEventListener('pointerenter',on);a.addEventListener('focus',on);a.addEventListener('pointerleave',off);a.addEventListener('blur',off)});
