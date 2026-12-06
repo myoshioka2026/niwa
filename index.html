@@ -9,13 +9,14 @@
 <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
-<div class="season-controls">庭の季節　<a href="?season=spring">春</a>　<a href="?season=summer">夏</a>　<a href="?season=autumn">秋</a>　<a href="?season=winter">冬</a>　<a href="?">自動</a></div><div class="intro"><a class="fude"><img src="assets/name.png" alt="吉岡真宏" width="1083" height="300" id="bigname" style="display:block;width:90vw;max-width:none;height:auto;position:relative;left:50%;transform:translateX(-50%);transform-origin:50% 0;will-change:transform"></a><p>庭の札に触れると、それぞれの場所へ歩いていけます。</p></div>
+<div class="season-controls">庭の季節　<a href="?season=spring">春</a>　<a href="?season=summer">夏</a>　<a href="?season=autumn">秋</a>　<a href="?season=winter">冬</a>　<a href="?">自動</a></div><div class="intro"><a class="fude"><img src="assets/name.png" alt="吉岡真宏" width="1083" height="300" id="bigname" style="display:block;width:90vw;max-width:none;height:auto;position:relative;left:50%;transform:translateX(-50%);transform-origin:50% 0;will-change:transform;margin-bottom:.15em"></a><p>庭の札に触れると、それぞれの場所へ歩いていけます。</p></div>
 <script>
 // 名前：下にスクロールすると、少し小さくなりながらゆっくり上へ（動きを減らす設定では動かさない）
 {const n=document.getElementById('bigname');
  if(n&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let q=false;
   const f=()=>{q=false;const h=n.offsetHeight||1,p=Math.min(1,Math.max(0,scrollY/(h*1.6))),e=1-Math.pow(1-p,2);
-   n.style.transform=`translateX(-50%) translateY(${(scrollY*.45*e).toFixed(1)}px) scale(${(1-.4*e).toFixed(4)})`;n.style.opacity=(1-.25*e).toFixed(3)};
+   const sc=1-.4*e,dy=Math.min(scrollY*.45*e,(1-sc)*h*.85);// 縮んだ分より下へは動かさない（案内文と重ならない）
+   n.style.transform=`translateX(-50%) translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(4)})`;n.style.opacity=(1-.25*e).toFixed(3)};
   addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()}}
 </script>
 <div class="stage" id="stage">
