@@ -161,3 +161,10 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 @media (max-width:720px){.poem{grid-template-columns:minmax(0,1fr)}.poem figure{width:min(320px,80%);justify-self:center}}
 .poem.nophoto{grid-template-columns:minmax(0,1fr)}
 .poem figcaption{padding:6px 10px;font-size:11px;color:var(--mute);background:#faf7f0;text-align:right}
+/* 短歌は縦書き：写真のすぐ右に歌を1行で立て、時期と背景はさらに右に */
+.poem:has(.tanka){align-items:start}
+.poem .pb{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,3.5vw,48px);align-items:start}
+.poem .tanka{grid-column:1;grid-row:1/3;writing-mode:vertical-rl;font-size:clamp(17px,1.55vw,20px);line-height:1.6;letter-spacing:.06em;margin:0}
+.poem .when{grid-column:2;grid-row:1;margin:4px 0 0}
+.poem .pn{grid-column:2;grid-row:2}
+@media (max-width:720px){.poem .tanka{font-size:17px}.poem .pb{grid-template-columns:minmax(0,1fr) auto}.poem .tanka{grid-column:2}.poem .when,.poem .pn{grid-column:1}}
