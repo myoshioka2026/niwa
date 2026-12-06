@@ -159,3 +159,4 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .poem .when{margin:14px 0 0;font:500 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:.12em;color:var(--ac)}
 .poem .pn{margin:6px 0 0;color:var(--mute);font-size:15px}
 @media (max-width:720px){.poem{grid-template-columns:minmax(0,1fr)}.poem figure{width:min(320px,80%);justify-self:center}}
+.poem.nophoto{grid-template-columns:minmax(0,1fr)}
