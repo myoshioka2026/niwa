@@ -160,3 +160,4 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .poem .pn{margin:6px 0 0;color:var(--mute);font-size:15px}
 @media (max-width:720px){.poem{grid-template-columns:minmax(0,1fr)}.poem figure{width:min(320px,80%);justify-self:center}}
 .poem.nophoto{grid-template-columns:minmax(0,1fr)}
+.poem figcaption{padding:6px 10px;font-size:11px;color:var(--mute);background:#faf7f0;text-align:right}
