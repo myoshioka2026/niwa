@@ -38,7 +38,7 @@ const WORKS=[
 const TRIPS=[
  {id:'estonia',place:'エストニア',when:'2024-02',cover:'assets/trips/estonia/01.jpg',photos:['assets/trips/estonia/01.jpg','assets/trips/estonia/02.jpg','assets/trips/estonia/03.jpg','assets/trips/estonia/04.jpg','assets/trips/estonia/06.jpg','assets/trips/estonia/07.jpg','assets/trips/estonia/08.jpg','assets/trips/estonia/09.jpg','assets/trips/estonia/10.jpg','assets/trips/estonia/11.jpg'],tanka:''},
  {id:'aomori',place:'青森',when:'2025-08',cover:'assets/trips/aomori/01.jpg',photos:['assets/trips/aomori/01.jpg','assets/trips/aomori/02.jpg','assets/trips/aomori/03.jpg','assets/trips/aomori/05.jpg','assets/trips/aomori/06.jpg','assets/trips/aomori/07.jpg'],tanka:''},
- {id:'kusatsu',place:'草津',when:'2025-09',cover:null,photos:[],tanka:''},
+ {id:'kusatsu',place:'草津',when:'2025-09',cover:'assets/trips/kusatsu/01.jpg',photos:['assets/trips/kusatsu/01.jpg','assets/trips/kusatsu/02.jpg','assets/trips/kusatsu/03.jpg','assets/trips/kusatsu/04.jpg','assets/trips/kusatsu/05.jpg'],tanka:''},
  {id:'kyoto',place:'京都',when:'2025-09',cover:null,photos:[],tanka:''},
  {id:'hokkaido',place:'北海道',when:'2026-02',cover:null,photos:[],tanka:''},
  {id:'cambodia',place:'カンボジア',when:'2026-03',cover:null,photos:[],tanka:''},
