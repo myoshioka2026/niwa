@@ -77,7 +77,7 @@ const CONTENT={
   // 1首ずつ：t=歌 when=詠んだ時期(YYYY-MM) note=背景のひとこと photo=写真 photoAlt=写真の説明 credit=写真の出どころ(あれば写真の下に小さく) photoHidden=いったん隠している写真(photo に戻せば再表示) hidden:true=歌ごといったん非表示。新しい順に自動で並ぶ
   {t:'線香花火　二周目がしたいなら自分の指を燃やせよ、泥棒',when:'2025-08',note:'寮の友達と花火をした夜。最後にみんなで一本ずつ線香花火をすることになったが、ひとりだけ早く終わらせて人の分を取ろうとした友達に、「泥棒」と言っている。',photo:'assets/verse-senkohanabi.jpg',photoAlt:'夜、地面のまわりにしゃがんで線香花火を持つ友達の手元'},
   {t:'原色の花冠じゃ済まなくてもう永遠の追放かもね',when:'2026-04',note:'仲直りの印に鮮やかな花を贈っても、これ以上やらかしたらもう縁が切れちゃうかもよ、と脅された恐怖の経験。',photo:'assets/verse-kakan.jpg',photoAlt:'チューリップやパンジーが色とりどりに咲く花壇'},
-  {t:'足湯でかき氷飲み干しストローで風を吸い込む音りんりんと',when:'2025-09',note:'友達と草津温泉に行ったとき。足湯で足はとても熱かったけれど、風と風鈴の音が涼しくて、楽しい短歌をつくりたいと思った。',photo:null,photoHidden:'assets/verse-ashiyu.jpg',photoAlt:'草津温泉の足湯。風鈴の下がるあずまやで足をひたす友達'},
+  {t:'足湯でかき氷飲み干しストローで風を吸い込む音りんりんと',when:'2025-09',note:'友達と草津温泉に行ったとき。足湯で足はとても熱かったけれど、風と風鈴の音が涼しくて、楽しい短歌をつくりたいと思った。',photo:'assets/verse-ashiyu-furin.jpg',photoHidden:'assets/verse-ashiyu.jpg',photoAlt:'草津温泉の足湯のあずまやに下がる赤と青の風鈴'},
   {t:'金星とシンクロナイズして踊る女の髪や背中のシルク',when:'2024-10',note:'受験勉強のころ、アイドルにはまった。滑らかな旋律で踊る姿をきれいだと思った。',photo:'assets/verse-kinsei.jpg',photoAlt:'白い雲に覆われた金星（マリナー10号の画像）',credit:'画像：NASA/JPL-Caltech（マリナー10号）'},
   {hidden:true,t:'真昼でもカフェでも悪夢を見ていても起こさずに待ってくれる優しさ',when:'2026-12',note:'友達とカフェで勉強していて、自分だけ疲れて寝てしまった。遅い時間になっても、起こさずに待っていてくれた。ありがとう。',photo:null,photoHidden:'assets/verse-mahiru.jpg',photoAlt:'カフェの机に突っ伏して眠る自分'}]}]},
  readings:{sections:[{en:'READINGS',ja:'好きな短歌の解説',empty:'好きな短歌と、その読み解きを書いていきます。'}]},
