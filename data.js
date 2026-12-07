@@ -43,7 +43,6 @@ const TRIPS=[
  {id:'hokkaido',place:'北海道',when:'2026-02',cover:'assets/trips/hokkaido/01.jpg',photos:['assets/trips/hokkaido/01.jpg','assets/trips/hokkaido/02.jpg','assets/trips/hokkaido/03.jpg','assets/trips/hokkaido/04.jpg','assets/trips/hokkaido/05.jpg','assets/trips/hokkaido/06.jpg','assets/trips/hokkaido/07.jpg','assets/trips/hokkaido/08.jpg','assets/trips/hokkaido/09.jpg'],tanka:''},
  {id:'cambodia',place:'カンボジア',when:'2026-03',cover:'assets/trips/cambodia/01.jpg',photos:['assets/trips/cambodia/01.jpg','assets/trips/cambodia/02.jpg','assets/trips/cambodia/03.jpg','assets/trips/cambodia/04.jpg','assets/trips/cambodia/05.jpg','assets/trips/cambodia/06.jpg','assets/trips/cambodia/07.jpg','assets/trips/cambodia/08.jpg','assets/trips/cambodia/09.jpg','assets/trips/cambodia/10.jpg','assets/trips/cambodia/11.jpg','assets/trips/cambodia/12.jpg','assets/trips/cambodia/13.jpg'],tanka:''},
  {id:'kanazawa',place:'金沢',when:'2026-03',cover:'assets/trips/kanazawa/01.jpg',photos:['assets/trips/kanazawa/01.jpg','assets/trips/kanazawa/02.jpg','assets/trips/kanazawa/03.jpg','assets/trips/kanazawa/04.jpg','assets/trips/kanazawa/05.jpg','assets/trips/kanazawa/06.jpg','assets/trips/kanazawa/07.jpg','assets/trips/kanazawa/08.jpg','assets/trips/kanazawa/09.jpg'],tanka:''},
- {id:'ito',place:'伊東',when:'2026-08',cover:null,photos:[],tanka:''},
  {id:'okinawa',place:'沖縄',when:'2026-09',cover:null,photos:[],tanka:''},
  {id:'kanuma',place:'鹿沼',when:'2026-10',cover:null,photos:[],tanka:''}];
 const CONTENT={
