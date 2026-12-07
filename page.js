@@ -16,12 +16,13 @@ const sec=s=>`<section class="sec"><h2>${esc(s.en)}<small>${esc(s.ja)}</small></
 const tripPhotos=t=>{const a=t.photos.map(p=>typeof p==='string'?p:p.src);const m=t.cover&&a.includes(t.cover)?t.cover:a[0];return m?[m,...a.filter(x=>x!==m)]:[]};
 const KN=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'];
 const TH=new URLSearchParams(location.search).get('thumbs')==='shikishi'?'shikishi':'emaki';
-const tripGallery=t=>{const a=tripPhotos(t);if(!a.length)return `<p class="empty">写真を準備中です。</p>`;const th=a.slice(1).map((p,k)=>`<li><button data-i="${k+1}" aria-label="写真 ${k+2} を大きく見る"><span class="mat"><img src="${esc(p)}" alt="" loading="lazy"></span></button></li>`).join('');return `<button class="tmain" data-i="0" aria-label="写真 1 を大きく見る"><img src="${esc(a[0])}" alt="${esc(t.place)}の写真（メイン）"></button>${a.length>1?(TH==='emaki'?`<div class="emaki"><ul class="tthumbs">${th}</ul></div>`:`<ul class="tthumbs shikishi">${th}</ul>`):''}`};
+const tripGallery=t=>{const a=tripPhotos(t);if(!a.length)return `<p class="empty">写真を準備中です。</p>`;if(a.length<2)return '';const th=a.slice(1).map((p,k)=>`<li><button data-i="${k+1}" aria-label="写真 ${k+2} を大きく見る"><span class="mat"><img src="${esc(p)}" alt="" loading="lazy"></span></button></li>`).join('');return `${a.length>1?(TH==='emaki'?`<div class="emaki"><ul class="tthumbs">${th}</ul></div>`:`<ul class="tthumbs shikishi">${th}</ul>`):''}`};
 const tripId=id==='journeys'&&typeof TRIPS!=='undefined'?new URLSearchParams(location.search).get('trip'):null;
 const T=tripId?TRIPS.find(t=>t.id===tripId):null;
 const body=T?`<article class="trip">${T.tanka?`<div class="tc" style="--n:${[...T.tanka].length}"><p class="tanka">${esc(T.tanka)}</p></div>`:`<div class="tc soon"><p class="tanka">短歌準備中</p></div>`}<div class="tg">${tripGallery(T)}</div></article><p class="more"><a href="journeys.html">← 旅の一覧へ</a></p>`:(C.lead?`<p class="lead">${esc(C.lead)}</p>`:'')+C.sections.map(sec).join('');
 const hero=id==='garden'
  ?`<div class="hero me"><div class="wash"></div><div><p class="en">${P.k}　${P.en}<small>${P.d}</small></p><h1 class="fude"><img src="assets/name.png" alt="${esc(SITE.name)}" width="1083" height="300" style="width:min(3.61em,100%);height:auto;display:block"></h1>${SITE.motto?`<img class="motto" src="${esc(SITE.motto)}" alt="${esc(SITE.mottoAlt||'座右の銘')}">`:''}</div></div>`
+ :T&&tripPhotos(T).length?`<div class="thero"><button class="thero-img" data-i="0" aria-label="${esc(T.place)}のメイン写真を大きく見る"><img src="${esc(tripPhotos(T)[0])}" alt="${esc(T.place)}の写真（メイン）"></button><div class="thero-cap"><p class="thero-k">旅 JOURNEYS</p><h1>${esc(T.place)}</h1><p class="thero-w">${ym(T.when)}</p></div><span class="thero-down" aria-hidden="true"></span></div>`
  :T?`<div class="hero"><div class="wash"></div><div class="enso">${brushEnso()}<b class="fude" style="color:${P.c}">旅</b></div><div><h1>${esc(T.place)}</h1><p class="en2">${ym(T.when)}<span>${P.k} ${P.en}</span></p></div></div>`
  :`<div class="hero"><div class="wash"></div><div class="enso">${brushEnso()}<b class="fude${P.k.length>2?" l3":""}" style="color:${P.c}">${esc(P.k)}</b></div><div><h1>${esc(P.k)}</h1><p class="en2">${P.en}<span>${esc(P.d)}</span></p></div></div>`;
 document.title=T?`${T.place} | ${P.k} ${P.en} | 庭 吉岡真宏`:`${P.k} ${P.en} | 庭 吉岡真宏`;
@@ -39,7 +40,7 @@ const sync=()=>{cur=Math.round(tr.scrollLeft/tr.clientWidth);n.textContent=`${cu
 tr.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 const open=k=>{last=document.activeElement;v.hidden=false;document.documentElement.style.overflow='hidden';[k-1,k,k+1].forEach(load);go(k,false);sync();v.querySelector('.lb-x').focus()};
 const close=()=>{v.hidden=true;document.documentElement.style.overflow='';last&&last.focus()};
-document.querySelectorAll('.trip [data-i]').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));
+document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));
 v.querySelector('.lb-x').onclick=close;v.querySelector('.lb-p').onclick=()=>go(cur-1,true);v.querySelector('.lb-nx').onclick=()=>go(cur+1,true);
 tr.addEventListener('click',e=>{if(e.target.tagName!=='IMG')close()});
 addEventListener('keydown',e=>{if(v.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(cur-1,true);if(e.key==='ArrowRight')go(cur+1,true)});
