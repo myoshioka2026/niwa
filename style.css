@@ -172,3 +172,5 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
  .poem:has(.tc) figure{width:auto;justify-self:stretch}
  .poem .pb{grid-column:1/-1}
 }
+.poem.nophoto .tc{grid-column:2}.poem.nophoto .pb{grid-column:3}
+@media (max-width:720px){.poem.nophoto:has(.tc){grid-template-columns:64px minmax(0,1fr)}.poem.nophoto .tc{grid-column:1}.poem.nophoto .pb{grid-column:2}}
