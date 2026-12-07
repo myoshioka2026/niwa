@@ -33,6 +33,20 @@ const WORKS=[
    {en:'WHY',ja:'きっかけ',t:'新時代の接客では「自分に会うためにまた来店してくれるお客様」の獲得が目標。そのためにお客様のことを少しずつ知り、覚えようとしている。しかし普通のメモだと、どこにどのお客様のことをメモしたか覚えていられない。'},
    {en:'WHAT',ja:'できること',t:'あいまいな記憶でも自分のメモを検索できる。そのお客様との会話のログを続けて記録できる。AIがログを要約して、思い出す手助けもしてくれる。'},
    {en:'NOW',ja:'いま',t:'自分で使う分にはツールが完成したので、お店で使えるように機能を整えている。'}]}];
+// 旅 JOURNEYS：1つの旅＝メイン写真(cover)＋写真5〜8枚(photos)＋短歌1首(tanka)。新しい順に自動で並ぶ。
+// id はページの住所（journeys.html?trip=id）。写真は assets/trips/ に置いて、パスを書く。
+const TRIPS=[
+ {id:'estonia',place:'エストニア',when:'2024-02',cover:null,photos:[],tanka:''},
+ {id:'aomori',place:'青森',when:'2025-08',cover:null,photos:[],tanka:''},
+ {id:'kusatsu',place:'草津',when:'2025-09',cover:null,photos:[],tanka:''},
+ {id:'kyoto',place:'京都',when:'2025-09',cover:null,photos:[],tanka:''},
+ {id:'hokkaido',place:'北海道',when:'2026-02',cover:null,photos:[],tanka:''},
+ {id:'cambodia',place:'カンボジア',when:'2026-03',cover:null,photos:[],tanka:''},
+ {id:'kanazawa',place:'金沢',when:'2026-03',cover:null,photos:[],tanka:''},
+ {id:'ibaraki',place:'茨城',when:'2026-08',cover:null,photos:[],tanka:''},
+ {id:'ito',place:'伊東',when:'2026-08',cover:null,photos:[],tanka:''},
+ {id:'okinawa',place:'沖縄',when:'2026-09',cover:null,photos:[],tanka:''},
+ {id:'kanuma',place:'鹿沼',when:'2026-10',cover:null,photos:[],tanka:''}];
 const CONTENT={
  garden:{lead:'東京大学で経済を学びながら、短歌を詠み、居酒屋で働き、パソコンでアプリをつくっています。',sections:[
   {en:'PROFILE',ja:'いま',rows:[
@@ -67,7 +81,7 @@ const CONTENT={
   {t:'金星とシンクロナイズして踊る女の髪や背中のシルク',when:'2024-10',note:'受験勉強のころ、アイドルにはまった。滑らかな旋律で踊る姿をきれいだと思った。',photo:'assets/verse-kinsei.jpg',photoAlt:'白い雲に覆われた金星（マリナー10号の画像）',credit:'画像：NASA/JPL-Caltech（マリナー10号）'},
   {t:'真昼でもカフェでも悪夢を見ていても起こさずに待ってくれる優しさ',when:'2026-12',note:'友達とカフェで勉強していて、自分だけ疲れて寝てしまった。遅い時間になっても、起こさずに待っていてくれた。ありがとう。',photo:null,photoHidden:'assets/verse-mahiru.jpg',photoAlt:'カフェの机に突っ伏して眠る自分'}]}]},
  readings:{sections:[{en:'READINGS',ja:'好きな短歌の解説',empty:'好きな短歌と、その読み解きを書いていきます。'}]},
- journeys:{sections:[{en:'JOURNEYS',ja:'旅の写真と思索',empty:'旅先の写真と、そこで考えたことを残していきます。'}]},
+ journeys:{sections:[{en:'JOURNEYS',ja:'旅の一覧',trips:TRIPS}]},
  engawa:{sections:[{en:'TIES',ja:'つながり',rows:[
   {en:'TANKA',ja:'短歌',t:'東京大学Q短歌会',s:'短歌の仲間'},
   {en:'WORK',ja:'働く',t:'新時代 吉祥寺南口店',s:'バイト先'},

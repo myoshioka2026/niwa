@@ -163,8 +163,8 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .poem figcaption{padding:6px 10px;font-size:11px;color:var(--mute);background:#faf7f0;text-align:right}
 /* 短歌は縦書き：写真の横の白い札に1行で。札の高さ（=写真の高さ）に収まるよう文字の大きさを自動で決める */
 .poem:has(.tc){grid-template-columns:minmax(0,280px) clamp(64px,7vw,96px) minmax(0,1fr);align-items:start;column-gap:clamp(16px,2.5vw,32px)}
-.poem .tc{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 14px rgba(40,30,20,.08);display:flex;justify-content:center;align-items:center;padding:28px 0}
-.poem .tanka{writing-mode:vertical-rl;font-size:clamp(15px,calc(70vh / var(--n)),21px);line-height:1.2;letter-spacing:0;margin:0;white-space:nowrap}
+.poem .tc,.trip .tc{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 14px rgba(40,30,20,.08);display:flex;justify-content:center;align-items:center;padding:28px 0}
+.poem .tanka,.trip .tanka{writing-mode:vertical-rl;font-size:clamp(15px,calc(70vh / var(--n)),21px);line-height:1.2;letter-spacing:0;margin:0;white-space:nowrap}
 .poem .pb{align-self:center}.poem:has(.tc) figure{align-self:center}
 .poem .when{margin:0}
 @media (max-width:720px){
@@ -174,3 +174,22 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 }
 .poem.nophoto .tc{grid-column:2}.poem.nophoto .pb{grid-column:3}
 @media (max-width:720px){.poem.nophoto:has(.tc){grid-template-columns:64px minmax(0,1fr)}.poem.nophoto .tc{grid-column:1}.poem.nophoto .pb{grid-column:2}}
+/* 旅 JOURNEYS：一覧（メイン写真＋行先）と、旅ごとのページ（短歌＋写真） */
+.trips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(16px,2.4vw,28px)}
+.trips a{display:block;text-decoration:none;color:var(--ink)}
+.trips .tp{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#e9e3d6;box-shadow:0 4px 14px rgba(40,30,20,.1);transition:transform .3s}
+.trips a:hover .tp,.trips a:focus-visible .tp{transform:translateY(-3px)}
+.trips .tp img{width:100%;height:100%;object-fit:cover;display:block}
+.trips .tp.none{display:grid;place-items:center;align-content:center;gap:4px;color:var(--mute)}
+.trips .tp.none b{font:700 34px "Shippori Mincho",serif;color:var(--ac);opacity:.5}
+.trips .tp.none small{font-size:12px;letter-spacing:.1em}
+.trips .tn{display:block;margin-top:10px;font:700 20px "Shippori Mincho",serif;letter-spacing:.08em}
+.trips .tw{display:block;margin-top:2px;font-size:13px;color:var(--ac);letter-spacing:.1em}
+@media (max-width:720px){.trips{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.trips .tn{font-size:17px}}
+.trip{display:grid;grid-template-columns:clamp(64px,7vw,96px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding:8px 0 24px}
+.trip .tc{position:sticky;top:84px}
+.trip .tc.soon .tanka{color:var(--mute);font-size:15px;letter-spacing:.3em}
+.trip .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.trip .tg figure{margin:0;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(40,30,20,.1)}
+.trip .tg img{display:block;width:100%;height:auto}
+@media (max-width:720px){.trip{grid-template-columns:56px minmax(0,1fr);gap:14px}.trip .tg{grid-template-columns:minmax(0,1fr)}}
