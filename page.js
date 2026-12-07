@@ -29,7 +29,7 @@ const i=ORDER.indexOf(id),prev=ORDER[(i+ORDER.length-1)%ORDER.length],next=ORDER
 document.body.innerHTML=`<header class="top"><a class="home" href="index.html" style="flex:none"><small style="display:inline;font-size:13px;color:var(--ink);white-space:nowrap">トップに戻る</small></a><nav aria-label="庭の各所">${nav}</nav></header>
 ${hero}<main>${body}<div class="next"><a href="${prev}.html">← ${PAGES[prev].k}</a><a href="index.html">庭へ</a><a href="${next}.html">${PAGES[next].k} →</a></div></main>
 <footer>NIWA　吉岡真宏　2026.12.05</footer>`;
-if(T){const A=tripPhotos(T);if(A.length){
+if(T){const A=tripPhotos(T);if(A.length){document.body.classList.add('tripbg');document.body.style.setProperty('--tbg',`url("${A[0].replace(/"/g,'%22')}")`)}if(A.length){
 const v=document.createElement('div');v.className='lb';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',T.place+'の写真');
 v.innerHTML=`<div class="lb-bar"><span class="lb-n"></span><button class="lb-x" aria-label="閉じる">×</button></div><div class="lb-track">${A.map((p,k)=>`<figure><img data-src="${esc(p)}" alt="${esc(T.place)}の写真 ${k+1}"></figure>`).join('')}</div><button class="lb-p" aria-label="前の写真">‹</button><button class="lb-nx" aria-label="次の写真">›</button>`;
 document.body.appendChild(v);const tr=v.querySelector('.lb-track'),n=v.querySelector('.lb-n');let cur=0,last=null;

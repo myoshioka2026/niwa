@@ -234,3 +234,11 @@ border-image:url(assets/scroll.webp) 62 400 61 330 fill / calc(var(--s)*62) calc
 .lb-p{left:6px}.lb-nx{right:6px}
 .lb-p:disabled,.lb-nx:disabled{opacity:0;pointer-events:none}
 @media (hover:none){.lb-p,.lb-nx{display:none}}
+/* 旅：メイン写真を背景に */
+body.tripbg{background:transparent}
+html:has(body.tripbg){background:#2a2520}
+body.tripbg::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--tbg) center/cover no-repeat}
+body.tripbg::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(243,239,230,.38) 0,rgba(243,239,230,.62) 45vh,rgba(243,239,230,.8) 100vh)}
+body.tripbg .hero .wash{display:none}
+body.tripbg .hero h1,body.tripbg .hero .en2{text-shadow:0 0 14px rgba(243,239,230,.95),0 0 4px rgba(243,239,230,.9)}
+body.tripbg footer{background:rgba(243,239,230,.75)}
