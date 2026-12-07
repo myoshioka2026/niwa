@@ -198,11 +198,28 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px;color:va
 .trip .tg button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .trip .tmain{width:100%;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(40,30,20,.14)}
 .trip .tmain img{display:block;width:100%;max-height:72vh;object-fit:cover}
-.trip .tthumbs{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
-.trip .tthumbs button{aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(40,30,20,.1);transition:transform .25s,opacity .25s}
-.trip .tthumbs button:hover{transform:translateY(-2px);opacity:.9}
-.trip .tthumbs img{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:720px){.trip .tthumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+/* 絵巻 */
+.trip .emaki{position:relative;margin:18px 0 0;padding:0 14px;background:linear-gradient(90deg,#3a2a1c,#6b4c2e 40%,#3a2a1c) left/10px 100% no-repeat,linear-gradient(90deg,#3a2a1c,#6b4c2e 60%,#3a2a1c) right/10px 100% no-repeat}
+.trip .emaki .tthumbs{list-style:none;margin:0;padding:22px 22px 14px;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+border-top:3px double #c9b48a;border-bottom:3px double #c9b48a;box-shadow:inset 0 0 24px rgba(120,90,50,.12)}
+.trip .emaki .tthumbs{background:#f8f4ea;background-image:radial-gradient(circle at 20% 30%,rgba(140,110,70,.09) 0 1px,transparent 1.6px);background-size:7px 9px}
+.trip .emaki li{flex:none;scroll-snap-align:start}
+.trip .emaki button{display:flex;flex-direction:column;align-items:center;gap:8px}
+.trip .emaki .mat{display:block;padding:6px;background:#fffdf8;border:1px solid #e3d8c2;box-shadow:0 3px 10px rgba(60,40,20,.14);transition:transform .3s}
+.trip .emaki button:hover .mat{transform:translateY(-3px)}
+.trip .emaki img{display:block;height:150px;width:auto}
+.trip .emaki .kn{font:600 13px "Shippori Mincho",serif;color:var(--ac);letter-spacing:.2em}
+/* 色紙 */
+.trip .shikishi{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 18px}
+.trip .shikishi button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.trip .shikishi .mat{display:block;width:100%;box-sizing:border-box;padding:9px;background:#fbf7ee;border-radius:3px;box-shadow:inset 0 0 0 1px #d9c48f,inset 0 0 0 4px #fbf7ee,inset 0 0 0 5px rgba(201,170,110,.6),0 4px 12px rgba(60,40,20,.15);transition:transform .35s}
+.trip .shikishi li:nth-child(3n+1) .mat{transform:rotate(-1.4deg)}
+.trip .shikishi li:nth-child(3n+2) .mat{transform:rotate(.9deg)}
+.trip .shikishi li:nth-child(3n) .mat{transform:rotate(-.5deg)}
+.trip .shikishi button:hover .mat{transform:rotate(0) translateY(-3px)}
+.trip .shikishi img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.trip .shikishi .kn{font:600 13px "Shippori Mincho",serif;color:var(--ac);letter-spacing:.2em}
+@media (max-width:720px){.trip .emaki img{height:118px}.trip .emaki .tthumbs{padding:16px 16px 10px;gap:16px}.trip .shikishi{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.trip .shikishi .mat{padding:6px}}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(14,12,10,.98);color:#f3efe6}
 .lb[hidden]{display:none}
 .lb-track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
