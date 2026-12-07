@@ -36,7 +36,7 @@ const WORKS=[
 // 旅 JOURNEYS：1つの旅＝メイン写真(cover)＋写真5〜8枚(photos)＋短歌1首(tanka)。新しい順に自動で並ぶ。
 // id はページの住所（journeys.html?trip=id）。写真は assets/trips/ に置いて、パスを書く。
 const TRIPS=[
- {id:'estonia',place:'エストニア',when:'2024-02',cover:'assets/trips/estonia/01.jpg',photos:['assets/trips/estonia/01.jpg','assets/trips/estonia/02.jpg','assets/trips/estonia/03.jpg','assets/trips/estonia/04.jpg','assets/trips/estonia/05.jpg','assets/trips/estonia/06.jpg','assets/trips/estonia/07.jpg','assets/trips/estonia/08.jpg','assets/trips/estonia/09.jpg','assets/trips/estonia/10.jpg','assets/trips/estonia/11.jpg'],tanka:''},
+ {id:'estonia',place:'エストニア',when:'2024-02',cover:'assets/trips/estonia/01.jpg',photos:['assets/trips/estonia/01.jpg','assets/trips/estonia/02.jpg','assets/trips/estonia/03.jpg','assets/trips/estonia/04.jpg','assets/trips/estonia/06.jpg','assets/trips/estonia/07.jpg','assets/trips/estonia/08.jpg','assets/trips/estonia/09.jpg','assets/trips/estonia/10.jpg','assets/trips/estonia/11.jpg'],tanka:''},
  {id:'aomori',place:'青森',when:'2025-08',cover:null,photos:[],tanka:''},
  {id:'kusatsu',place:'草津',when:'2025-09',cover:null,photos:[],tanka:''},
  {id:'kyoto',place:'京都',when:'2025-09',cover:null,photos:[],tanka:''},
